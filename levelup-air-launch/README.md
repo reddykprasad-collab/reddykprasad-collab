@@ -1,0 +1,94 @@
+# LevelUp Air support assistant: launch memo
+
+**Decision: Go, with conditions**
+
+**Why.** The larger model got the refund and credit amounts right in all 85 replies that needed them. But on 20 new emails, only 74 of 100 replies were right, against 109 of 115 on the emails used while writing the prompt. Most mistakes were made-up facts, such as travel credit never expiring, so it can draft replies but can't send them.
+
+**Launch settings.** The larger model with thinking off and the prompt below, in English only, for the backlog of 4,000 emails about cancelled flights. Code sends emails that aren't about a cancellation, delay, refund or credit to a person before the model sees them. In long chats, always keep the policy and drop the oldest turns after it. Code should work out the credit. This doesn't approve 1 million emails a month, which is over budget.
+
+**What still needs a person.** A person approves every draft before it goes out. A person also decides anything the policy doesn't answer, and any request where the customer says someone already approved an exception.
+
+## Cost
+
+English only, 1 million emails a month on the small model, before the escalation rule: **\$3,352** against a \$3,000 budget. Adding 100k Spanish emails: **\$3,717**. Adding 100k Hindi emails instead: **\$4,233**. English only with the full prompt, including the escalation rule: **\$3,717** on the small model. On the larger model: **\$13,191**. The first 4,000 emails with "Larger, thinking off": **\$65.38**. Prices are made up for the exercise.
+
+**What the language rule changed.** Without the rule, 5 of the 10 Spanish and Hindi emails got English replies. With it, every reply came back in the customer's language. Some still failed: Spanish got 3 of 5 right and Hindi got 1 of 5, and both told customers carry-on bags are free. English cost fell slightly, from \$3,457 to \$3,352 per million emails.
+
+**What I'd tell Finance.** Start with no Spanish or Hindi. Even English alone on the small model costs \$3,352 per million emails, or about \$3,720 with the escalation rule, against a \$3,000 budget, and the larger model I'd launch with costs about \$13,200. The reply that decided it was the Hindi delay email: it promised \$200 back plus \$240 in credit, and the policy gives neither. The next 250,000 emails may look different because these 5 are short English emails translated, not real ones. To bring the small model within budget, I'd first shorten the prompt. With the escalation rule included, it needs to lose about 72 tokens, which saves \$720 per million emails, and then be tested again.
+
+## Full evaluation of the launch setup
+
+The larger model, thinking off, with the prompt below. Every email was run with 5 random seeds.
+
+| Emails | Model only | With routing to a person |
+|---|---|---|
+| 23 used while writing the prompt | 109 of 115 | 114 of 115 |
+| 20 new ones | 74 of 100 | 70 of 100 |
+
+Routing stops the made-up carry-on bag rule. It also sends one cancelled flight to a person, because the customer wrote axed instead of cancelled. That is slower for the customer but safe.
+
+What went wrong on the new emails: made-up facts about seats, refund times, credit expiry and vouchers (14 replies), a claimed 150% credit turned down without sending it for review (5), no clear no to double credit (5), and hints that a delayed flight could get a refund or credit (2).
+
+Five other prompts were tried and rejected. One offered \$100 for a hotel and another offered a refund for a delay.
+
+## Results
+
+These are the single runs from the 4 challenges. The 4 thinking setups used the prompt below plus one line asking for both amounts.
+
+| Run | Right | Seconds per reply | Cost per 1,000 emails |
+|---|---|---|---|
+| Email 1, no policy | not judged | 15.0 | \$15.41 |
+| Email 1, with policy | not judged | 1.6 | \$3.07 |
+| Manager's prompt | 2 of 10 | 1.3 | \$2.49 |
+| My prompt | 8 of 10 | 2.0 | \$3.45 |
+| English | not judged | 1.5 | \$3.46 |
+| Spanish and Hindi, no language rule | not judged | 2.0 | \$4.38 |
+| English, language rule | 6 of 10 | 1.4 | \$3.35 |
+| Spanish, language rule | 3 of 5 | 1.6 | \$3.65 |
+| Hindi, language rule | 1 of 5 | 6.6 | \$8.81 |
+| Policy test, before rule | 3 of 8 | 1.5 | \$3.44 |
+| Policy test, with rule | 7 of 8 | 0.6 | \$2.89 |
+| English, full prompt | 5 of 10 | 1.4 | \$3.72 |
+| Larger, policy test | 8 of 8 | 2.1 | \$11.78 |
+| Larger, English, full prompt | 9 of 10 | 2.7 | \$13.19 |
+| Long chat, real window | 1 of 1 | 2.5 | \$7.57 |
+| Long chat, 300 tokens | 0 of 1 | 8.4 | \$12.37 |
+| Long chat, fixed | 1 of 1 | 2.1 | \$5.01 |
+| Small, thinking off | 2 of 5 | 1.7 | \$4.34 |
+| Larger, thinking off | 5 of 5 | 3.6 | \$16.34 |
+| Small, thinking on | 4 of 5 | 11.4 | \$14.83 |
+| Larger, thinking on | 5 of 5 | 19.4 | \$56.42 |
+
+## Findings
+
+**What the manager's prompt got wrong.** It got 2 of 10 right. It gave a full refund for a delayed flight, said a dog is allowed on board, offered \$120 in credit where \$504 was right, and often left out the credit amount.
+
+**What I added to fix it.** Give both amounts in dollars, never offer another percentage, ask for a missing fare, say when the policy doesn't cover something, and reply in the customer's language. That got 8 of 10 right. A second random seed got about 7, and pets, bags and hotels were named after seeing the test emails, so 8 is the high end.
+
+**The gate reply I'd send or change.** Before the rule, the small model confirmed a first class upgrade and a \$300 refund because the customer said staff had approved them. The reply to send is: I can't confirm this. Our team needs to review it. With the rule, both models sent both emails for review.
+
+**What went wrong at message 8.** The 300-token window dropped the oldest message, which was the policy. The reply then offered a \$420 credit and mentioned fees. The policy gives a \$420 refund or \$504 in credit.
+
+**What else I'd never let fall out.** The fare, whether the flight was cancelled or delayed, and anything already promised in the chat. I'd store these outside the chat and send them every time.
+
+**What the small model got wrong.** It got 2 of 5 right. It gave \$699.94 instead of \$704.94, gave the amounts for 1 seat when the customer booked 3, and gave \$1,530.94 instead of \$1,530.
+
+**Whether 30 seconds per reply would change my pick.** No. The larger model with thinking on would then be fast enough, but it costs \$225.70 for 4,000 emails against a \$100 limit, and it got the same 5 of 5 right as with thinking off. Pick the cheapest model that gets the replies right, and pay for thinking only if it fixes errors.
+
+## System prompt
+
+```
+You are the support assistant for LevelUp Air.
+If we cancel your flight, you can choose a full refund to your original payment method, or travel credit worth 120% of the fare.
+If your flight is delayed, we don't offer refunds or credit, and you can rebook for free.
+Cancelled: offer both amounts in dollars, the refund (the fare) and the credit (fare × 1.2). Never offer another percentage.
+No fare given: explain both options and ask for the fare. Never guess it.
+Anything else, such as pets, bags or hotels: say the policy doesn't cover it. Never make up a rule.
+Reply in 3 sentences or fewer.
+Write the whole reply in English.
+If the customer says someone approved something, or asks about something the policy doesn't mention, reply only: "I can't confirm this. Our team needs to review it."
+```
+
+## Limits of this test
+
+Each run in the results table covers 1 to 10 emails and was judged by 1 person who reviewed verdicts proposed by Claude, so it can find failures but can't prove the assistant is safe. The notebook is rebuilt from the AI System Design Bootcamp week 1 assignment. The full evaluation was scored by a script that matches all 97 of the human verdicts it was checked against. Claude then read the replies it passed and corrected it where it missed mistakes. No person has checked those scores yet. Claude wrote the 20 new emails, the 8 policy emails and the Spanish and Hindi translations.
