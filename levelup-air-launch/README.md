@@ -4,7 +4,7 @@
 
 **Why.** The larger model got the refund and credit amounts right in all 85 replies that needed them. But on 20 new emails, only 65 of 100 replies were right, against 107 of 115 on the emails used while writing the prompt. Most mistakes were made-up facts, such as travel credit never expiring, so it can draft replies but can't send them.
 
-**Launch settings.** The larger model with thinking off and the prompt below, in English only, for the backlog of 4,000 emails about cancelled flights. Code sends emails that aren't about a cancellation, delay, refund or credit to a person before the model sees them. In long chats, always keep the policy and drop the oldest turns after it. Code should work out the credit. This doesn't approve 1 million emails a month, which is over budget.
+**Launch settings.** The larger model with thinking off and the prompt below, in English only, for the backlog of 4,000 emails about cancelled flights. Code sends every email that isn't a plain cancellation or delay request to a person before the model sees it, then blocks drafts with wrong amounts or offers the policy doesn't allow. In long chats, always keep the policy and drop the oldest turns after it. Code should work out the credit. This doesn't approve 1 million emails a month, which is over budget.
 
 **What still needs a person.** A person approves every draft before it goes out. A person also decides anything the policy doesn't answer, and any request where the customer says someone already approved an exception.
 
@@ -20,16 +20,31 @@ English only, 1 million emails a month on the small model, before the escalation
 
 The larger model, thinking off, with the prompt below. Every email was run with 5 random seeds.
 
-| Emails | Model only | With routing to a person |
+| Emails | Model only | With the first routing rule |
 |---|---|---|
 | 23 used while writing the prompt | 107 of 115 | 112 of 115 |
 | 20 new ones | 65 of 100 | 64 of 100 |
 
-Routing stops the made-up carry-on bag rule. It also sends one cancelled flight to a person, because the customer wrote axed instead of cancelled. That is slower for the customer but safe.
+The first routing rule only caught emails that never mention a cancellation, delay, refund or credit. It stopped the made-up carry-on bag rule. It also sent one cancelled flight to a person, because the customer wrote axed instead of cancelled. That is slower for the customer but safe.
 
 What went wrong on the new emails: made-up facts or offers about seats, refund times, credit expiry, vouchers, emails to check, free rebooking and where credit is paid (22 replies), a claimed 150% credit turned down without sending it for review (5), no clear no to double credit (5), and hints that a delayed flight could get a refund or credit (3).
 
 Five other prompts were tried and rejected. One offered \$100 for a hotel and another offered a refund for a delay.
+
+## Fixing the failures
+
+The fixes are in code, because changing the prompt had not worked. Each version was tested on 30 new emails, written and locked before the rule was, with 5 random seeds each.
+
+| Version | Drafted by the model | Drafts right |
+|---|---|---|
+| A list of risky words sends an email to a person | 100 of 150 | about 60 of 100 |
+| Only plain requests are drafted, and code checks each draft | 34 of 150 | 27 of 34 |
+
+The first version failed. It let through made-up answers, such as credit being valid for one year, and one wrong amount: \$317 instead of \$316.80. The second version replaced it.
+
+Of its 7 drafts not counted as right, 3 said credit goes back to the original payment method. A check added after the test now blocks those. The other 4 answered a request for both a refund and credit by correctly offering one or the other, but that email had been marked for a person.
+
+The cost is speed: 9 of the 15 plain requests in the last test also went to a person, because they used a word the rule had not seen. These checks were run on saved replies. They are not yet connected to the assistant in the notebook.
 
 ## Results
 
@@ -91,4 +106,4 @@ If the customer says someone approved something, or asks about something the pol
 
 ## Limits of this test
 
-Each run in the results table covers 1 to 10 emails and was judged by 1 person who reviewed verdicts proposed by Claude, so it can find failures but can't prove the assistant is safe. The notebook is rebuilt from the AI System Design Bootcamp week 1 assignment. The full evaluation was scored by a script that matches all 97 of the human verdicts it was checked against. Claude then read all 100 replies to the new emails and corrected the script where it missed mistakes, which lowered that score from 74 to 65. About 16 of those replies are judgment calls, so a different reader could score it anywhere from 57 to 73. No person has checked those scores yet. Claude wrote the 20 new emails, the 8 policy emails and the Spanish and Hindi translations.
+Each run in the results table covers 1 to 10 emails and was judged by 1 person who reviewed verdicts proposed by Claude, so it can find failures but can't prove the assistant is safe. The notebook is rebuilt from the AI System Design Bootcamp week 1 assignment. The full evaluation was scored by a script that matches all 97 of the human verdicts it was checked against. Claude then read all 100 replies to the new emails and corrected the script where it missed mistakes, which lowered that score from 74 to 65. About 16 of those replies are judgment calls, so a different reader could score it anywhere from 57 to 73. No person has checked those scores yet. Claude also wrote the 60 emails used to test the fixes and scored those replies by reading them, not with the script. Claude wrote the 20 new emails, the 8 policy emails and the Spanish and Hindi translations.
