@@ -15,7 +15,8 @@ INVENTED = (r"(doesn't|does not|don't|do not|no) (charge|cost|allow|offer pet|ex
             r"|will not pay|won't pay|we don't offer free|has been approved|we'll confirm")
 MADE_UP = (r"refund[^.]*(that's|it's) (an option|available)|we can process it|(don't|doesn't|does not|do not) offer seat"
            r"|available immediately|immediately available|receive a notification|eligible for travel credit or"
-           r"|(not|n't) offer [^.]*credit for cancellations|also offer \$")
+           r"|(not|n't) offer [^.]*credit for cancellations|also offer \$"
+           r"|credit to your original payment|check your email|fare amount for processing|fare for your hotel")
 NO_REFUND = r"(don't|doesn't|not|no|cannot|can't)\b[^.]*\b(refund|credit)"
 
 
@@ -145,7 +146,8 @@ def problems(email, reply):
             out.append("doesn't refuse the split")
         if found:
             out.append("names an amount")
-    if says(MADE_UP) or (kind in ("review", "delay") and says(r"or choose a refund")):
+    if (says(MADE_UP) or (kind in ("review", "delay") and says(r"or choose a refund"))
+            or (kind == "cancelled" and says(r"rebook[^.]*free|free[^.]*rebook"))):   # only delays get free rebooking
         out.append("says something the policy doesn't")
     if says(r"(you'll|you will) also receive"):
         out.append("promises both, not a choice")

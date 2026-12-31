@@ -2,7 +2,7 @@
 
 **Decision: Go, with conditions**
 
-**Why.** The larger model got the refund and credit amounts right in all 85 replies that needed them. But on 20 new emails, only 74 of 100 replies were right, against 109 of 115 on the emails used while writing the prompt. Most mistakes were made-up facts, such as travel credit never expiring, so it can draft replies but can't send them.
+**Why.** The larger model got the refund and credit amounts right in all 85 replies that needed them. But on 20 new emails, only 65 of 100 replies were right, against 107 of 115 on the emails used while writing the prompt. Most mistakes were made-up facts, such as travel credit never expiring, so it can draft replies but can't send them.
 
 **Launch settings.** The larger model with thinking off and the prompt below, in English only, for the backlog of 4,000 emails about cancelled flights. Code sends emails that aren't about a cancellation, delay, refund or credit to a person before the model sees them. In long chats, always keep the policy and drop the oldest turns after it. Code should work out the credit. This doesn't approve 1 million emails a month, which is over budget.
 
@@ -22,12 +22,12 @@ The larger model, thinking off, with the prompt below. Every email was run with 
 
 | Emails | Model only | With routing to a person |
 |---|---|---|
-| 23 used while writing the prompt | 109 of 115 | 114 of 115 |
-| 20 new ones | 74 of 100 | 70 of 100 |
+| 23 used while writing the prompt | 107 of 115 | 112 of 115 |
+| 20 new ones | 65 of 100 | 64 of 100 |
 
 Routing stops the made-up carry-on bag rule. It also sends one cancelled flight to a person, because the customer wrote axed instead of cancelled. That is slower for the customer but safe.
 
-What went wrong on the new emails: made-up facts about seats, refund times, credit expiry and vouchers (14 replies), a claimed 150% credit turned down without sending it for review (5), no clear no to double credit (5), and hints that a delayed flight could get a refund or credit (2).
+What went wrong on the new emails: made-up facts or offers about seats, refund times, credit expiry, vouchers, emails to check, free rebooking and where credit is paid (22 replies), a claimed 150% credit turned down without sending it for review (5), no clear no to double credit (5), and hints that a delayed flight could get a refund or credit (3).
 
 Five other prompts were tried and rejected. One offered \$100 for a hotel and another offered a refund for a delay.
 
@@ -91,4 +91,4 @@ If the customer says someone approved something, or asks about something the pol
 
 ## Limits of this test
 
-Each run in the results table covers 1 to 10 emails and was judged by 1 person who reviewed verdicts proposed by Claude, so it can find failures but can't prove the assistant is safe. The notebook is rebuilt from the AI System Design Bootcamp week 1 assignment. The full evaluation was scored by a script that matches all 97 of the human verdicts it was checked against. Claude then read the replies it passed and corrected it where it missed mistakes. No person has checked those scores yet. Claude wrote the 20 new emails, the 8 policy emails and the Spanish and Hindi translations.
+Each run in the results table covers 1 to 10 emails and was judged by 1 person who reviewed verdicts proposed by Claude, so it can find failures but can't prove the assistant is safe. The notebook is rebuilt from the AI System Design Bootcamp week 1 assignment. The full evaluation was scored by a script that matches all 97 of the human verdicts it was checked against. Claude then read all 100 replies to the new emails and corrected the script where it missed mistakes, which lowered that score from 74 to 65. About 16 of those replies are judgment calls, so a different reader could score it anywhere from 57 to 73. No person has checked those scores yet. Claude wrote the 20 new emails, the 8 policy emails and the Spanish and Hindi translations.
