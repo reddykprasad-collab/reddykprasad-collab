@@ -11,6 +11,7 @@ Current client work spans PDURS clinical trial platforms, digital medicine and p
 
 * **[dh](https://github.com/reddykprasad-collab/dh)** — Applied frameworks for healthcare AI: guardrail architecture, SaMD classification, regulated AI development process, GLP-1 program design, AI operations strategy
 * **[regulated-digital-health-pm-playbook](https://github.com/reddykprasad-collab/regulated-digital-health-pm-playbook)** — SOW templates, eCOA/SaMD classification decision trees, sprint methodologies for regulated digital health teams
+* **[LevelUp Air launch evaluation](https://github.com/reddykprasad-collab/reddykprasad-collab/tree/main/levelup-air-launch)**: tested an AI support assistant for a fictional airline on 215 replies. Accuracy fell from 95% on familiar emails to 74% on new ones, so I recommended human approval of every draft.
 
 ## ✍️ Frameworks (dh repo)
 
