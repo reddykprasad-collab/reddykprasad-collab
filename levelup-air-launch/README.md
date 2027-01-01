@@ -122,6 +122,21 @@ Write the whole reply in English.
 If the customer says someone approved something, or asks about something the policy doesn't mention, reply only: "I can't confirm this. Our team needs to review it."
 ```
 
+## Files
+
+| File | What it is |
+|---|---|
+| `levelup_air_week1.ipynb` | The notebook: the 4 challenges, the full evaluation and the launch version |
+| `assistant.py` | The launch version's code, plus the earlier word check |
+| `test_launch.py` | 44 tests for the code. Run `python3 -m unittest test_launch` in this folder |
+| `checks.py` | Scores replies from the full evaluation. Run `python3 checks.py full_eval_new.csv` |
+| `results.csv` | Replies from the 4 challenges, with a person's verdicts |
+| `full_eval_tuning.csv`, `full_eval_new.csv` | Replies behind the 107 of 115 and 65 of 100 scores |
+| `e2e_facts_eval.py` | Runs the launch version on a list of emails. Needs the real model |
+| `e2e_emails_3.csv`, `e2e_facts_locked_3.csv` | The last test's emails and results |
+
+Emails and results from the earlier versions were removed to keep this folder short. They are still in [the earlier copy of this folder](https://github.com/reddykprasad-collab/reddykprasad-collab/tree/c0d63a4be0286ab211a2813cc2b189fdc2355875/levelup-air-launch).
+
 ## Limits of this test
 
 Each run in the results table covers 1 to 10 emails and was judged by 1 person who reviewed verdicts proposed by Claude, so it can find failures but can't prove the assistant is safe. The notebook is rebuilt from the AI System Design Bootcamp week 1 assignment. The full evaluation was scored by a script that matches all 97 of the human verdicts it was checked against. Claude then read all 100 replies to the new emails and corrected the script where it missed mistakes, which lowered that score from 74 to 65. About 16 of those replies are judgment calls, so a different reader could score it anywhere from 57 to 73. No person has checked those scores yet. Claude also wrote the 60 emails used to test the fixes and scored those replies by reading them, not with the script. A person then reviewed the 34 drafts from the last test, using a shortened list with Claude's verdicts beside them. Claude wrote the 20 new emails, the 8 policy emails and the Spanish and Hindi translations.
