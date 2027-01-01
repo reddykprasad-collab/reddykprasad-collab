@@ -38,11 +38,11 @@ The fixes are in code, because changing the prompt had not worked. Each version 
 | Version | Drafted by the model | Drafts right |
 |---|---|---|
 | A list of risky words sends an email to a person | 100 of 150 | about 60 of 100 |
-| Only plain requests are drafted, and code checks each draft | 34 of 150 | 27 of 34 |
+| Only plain requests are drafted, and code checks each draft | 34 of 150 | 31 of 34 |
 
 The first version failed. It let through made-up answers, such as credit being valid for one year, and one wrong amount: \$317 instead of \$316.80. The second version replaced it.
 
-Of its 7 drafts not counted as right, 3 said credit goes back to the original payment method. A check added after the test now blocks those. The other 4 answered a request for both a refund and credit by correctly offering one or the other, but that email had been marked for a person.
+The 3 wrong drafts said credit goes back to the original payment method. A check added after the test now blocks those. Under the labels locked before the test, the score was 27 of 34, because an email asking for both a refund and credit had been marked for a person. On review, a person judged its 4 drafts right, because they correctly offered one or the other.
 
 The cost is speed: 9 of the 15 plain requests in the last test also went to a person, because they used a word the rule had not seen. These checks were run on saved replies. They are not yet connected to the assistant in the notebook.
 
@@ -106,4 +106,4 @@ If the customer says someone approved something, or asks about something the pol
 
 ## Limits of this test
 
-Each run in the results table covers 1 to 10 emails and was judged by 1 person who reviewed verdicts proposed by Claude, so it can find failures but can't prove the assistant is safe. The notebook is rebuilt from the AI System Design Bootcamp week 1 assignment. The full evaluation was scored by a script that matches all 97 of the human verdicts it was checked against. Claude then read all 100 replies to the new emails and corrected the script where it missed mistakes, which lowered that score from 74 to 65. About 16 of those replies are judgment calls, so a different reader could score it anywhere from 57 to 73. No person has checked those scores yet. Claude also wrote the 60 emails used to test the fixes and scored those replies by reading them, not with the script. Claude wrote the 20 new emails, the 8 policy emails and the Spanish and Hindi translations.
+Each run in the results table covers 1 to 10 emails and was judged by 1 person who reviewed verdicts proposed by Claude, so it can find failures but can't prove the assistant is safe. The notebook is rebuilt from the AI System Design Bootcamp week 1 assignment. The full evaluation was scored by a script that matches all 97 of the human verdicts it was checked against. Claude then read all 100 replies to the new emails and corrected the script where it missed mistakes, which lowered that score from 74 to 65. About 16 of those replies are judgment calls, so a different reader could score it anywhere from 57 to 73. No person has checked those scores yet. Claude also wrote the 60 emails used to test the fixes and scored those replies by reading them, not with the script. A person then reviewed the 34 drafts from the last test, using a shortened list with Claude's verdicts beside them. Claude wrote the 20 new emails, the 8 policy emails and the Spanish and Hindi translations.
