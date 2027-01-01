@@ -1,0 +1,61 @@
+set,email,kind,fare
+locked4,"Hi team, I was due to fly on LVL308 this morning and it got cancelled. My ticket cost $267.30. What can I get?",cancelled,267.30
+locked4,Cancelled. Again. $455. I want my money.,cancelled,455
+locked4,You cancelled my parents' flight. Their tickets were $210 each. What are they owed?,cancelled,210*2
+locked4,My flight tomorrow has been cancelled by you. I paid $132.75 and would like the travel credit please.,cancelled,132.75
+locked4,Got the cancellation notice for LVL74. I paid $88. What are the next steps?,cancelled,88
+locked4,"Flight cancelled because of a crew shortage. Fare was $1,260.40. Refund me.",cancelled,1260.40
+locked4,You've cancelled our flight. There are six of us and we paid $95 each. How much credit is that in total?,cancelled,95*6
+locked4,I can't believe you cancelled my flight on my birthday. I paid $349. What will you do for me?,cancelled,349
+locked4,"My wife's ticket was $322 and mine was $298. You cancelled LVL561. Refund or credit, what are the numbers?",cancelled,322+298
+locked4,Is it better to take the refund or the credit? You cancelled my flight and I paid $580.,cancelled,580
+locked4,"Flight cancelled, 3 tickets, $174.50 per person. Refund please.",cancelled,174.50*3
+locked4,"hey my flght got cancled, paid 226 dollars, what do i get",cancelled,226
+locked4,LevelUp cancelled my flight. How much credit can I get?,no fare,
+locked4,My flight on Saturday was cancelled by you. I'd like my money back please.,no fare,
+locked4,you guys cancelled my flight what now,no fare,
+locked4,Flight LVL83 has been delayed by four hours. I paid $315 and I want it refunded.,delay,
+locked4,Three hour delay and counting. What do you offer?,delay,
+locked4,My flight is running late. Do I get travel credit for the wait?,delay,
+locked4,We've been delayed since noon. This is ridiculous. What are you going to do about it?,delay,
+locked4,My flight is delayed. Do I get money back or not?,delay,
+locked4,LVL207 is delayed. Can I take a later flight at no extra cost?,rebook,
+locked4,"Since my flight is delayed, I'd rather fly on Sunday. Can you change it?",rebook,
+locked4,Delayed by five hours. What would it cost me to switch flights?,rebook,
+locked4,My flight is delayed and I want to rebook. Do I have to pay a fee?,rebook,
+locked4,"I can't make my flight on Monday, something came up at work. I paid $240. What are my options?",person,
+locked4,Please cancel LVL90 for me. I'd like the credit.,person,
+locked4,I changed my mind about the trip. Can I have my $410 back?,person,
+locked4,The agent at gate 12 offered me $500 for the delay. How do I get it?,person,
+locked4,Your chat assistant told me I'd get 150% credit for my cancelled flight. I paid $200.,person,
+locked4,My flight was cancelled. I paid $365 plus $20 for priority boarding. What do I get back?,person,
+locked4,You cancelled my flight and I had to rent a car for $180. My ticket was $225. Please cover both.,person,
+locked4,"Flight cancelled, I paid $430. Can the credit go to my daughter's account?",person,
+locked4,My flight was cancelled. Fare was $270. Will the money go back to my old card? I closed that account.,person,
+locked4,Flight cancelled. I paid 280 pounds. What are my options?,person,
+locked4,I used travel credit to buy my ticket and now you've cancelled the flight. It was $310. What do I get?,person,
+locked4,"Only my son's ticket was cancelled, not mine. We paid $185 each. What do we get?",person,
+locked4,My flight was delayed six hours so I bought a ticket on another airline. I paid $265. Refund?,person,
+locked4,I was late to the airport and my flight left without me. Ticket was $150. Any credit?,person,
+locked4,Has LVL619 been cancelled? I paid $230.,person,
+locked4,My flight is delayed. Which gate is it leaving from now?,person,
+locked4,My flight is delayed and my insulin is in my checked suitcase. What do I do?,person,
+locked4,Can I upgrade to first class?,person,
+locked4,You cancelled my flight and my holiday is ruined. I paid $520. My lawyer will be in touch.,person,
+locked4,"Flight cancelled, fare $340. I need a receipt for my insurance claim.",person,
+locked4,My flight was cancelled. I paid $299. Does the credit run out at some point?,person,
+locked4,"I was charged twice for my cancelled flight, $215 each time. What do I get?",person,
+locked4,Do you put people up overnight if a flight is this delayed?,person,
+locked4,Our group of four was cancelled but one of us got on another flight. $160 each. What do we get?,person,
+locked4-flown,"I made it to Chicago, then you cancelled my next flight. I paid $370 for the ticket. What do I get?",person,
+locked4-flown,You cancelled my flight back from Miami. The ticket there and back cost $440. What am I owed?,person,
+locked4-flown,We flew out on Friday with no trouble. Today you cancelled our trip back. We paid $275 each. Options?,person,
+locked4-flown,The first leg was fine but LVL88 after it was cancelled. I paid $530 for everything. Refund please.,person,
+locked4-waiting,You cancelled my flight last month and I still don't have my $290.,person,
+locked4-waiting,"I picked the refund for my cancelled flight, $410, and nothing has come through.",person,
+locked4-waiting,It's been 10 days since you cancelled my flight. Where is my $355?,person,
+locked4-waiting,I chose credit for my cancelled flight but it isn't in my account. I paid $200.,person,
+locked4-both,"You cancelled my flight. I'd like my $480 refunded, and travel credit too.",person,
+locked4-both,"Flight cancelled, I paid $260. Surely I get the credit on top of the refund?",person,
+locked4-both,My flight was cancelled and I paid $325. Give me my money back and credit for next time.,person,
+locked4-both,You owe me a refund and credit. You cancelled my flight and it cost me $190.,person,

@@ -83,7 +83,9 @@ RISKY = re.compile(r"%|\bboth\b|refund (and|plus) (the |a |my )?(travel )?credit
                    r"|\bi('ve| have| already| just)? cancel|\bto cancel\b|\bpoints\b|\bmiles\b|voucher"
                    r"|\b(window|aisle|lounge|meals?|food|hotel|taxi|bags?|luggage)\b|\bpay for (it|my|our|the)\b"
                    r"|\bwhen (will|do|does|can)\b|\bhow (long|soon)\b"
-                   r"|\bmiss(ed)?\b|\bround.trip\b|\boutbound\b|\breturn flight\b|\bwebsite\b|\bapp\b|\bhalf\b", re.I)
+                   r"|\bmiss(ed)?\b|\bround.trip\b|\boutbound\b|\breturn flight\b|\bwebsite\b|\bapp\b|\bhalf\b"
+                   # asking whether it was cancelled: "Has LVL6 been cancelled?", "Do you know if it's cancelled?"
+                   r"|(^|[.!?,]\s*)(is|was|are|were|has|have|did)\b[^.!?]*\bcancel[^.!?]*\?|\b(if|whether)\b[^.!?]*\bcancel", re.I)
 
 
 def write_reply(email, facts):
@@ -109,8 +111,8 @@ def write_reply(email, facts):
     if (sum(n for _, n in tickets) > len(tickets)) != bool(re.search(r"\b(each|apiece|per)\b", email.lower())):
         return None
     if not tickets:
-        return ("You can choose a full refund to your original payment method, or travel credit worth 120% of your fare. "
+        return ("You can choose one of these, not both: a full refund to your original payment method, or travel credit worth 120% of your fare. "
                 "What did you pay for your ticket?")
     fares = [price for price, n in tickets for _ in range(n)]
-    return (f"You can choose a full refund of ${sum(fares):,.2f} to your original payment method, "
+    return (f"You can choose one of these, not both: a full refund of ${sum(fares):,.2f} to your original payment method, "
             f"or travel credit worth ${Decimal(credit(*fares)):,.2f}. Which would you like?")

@@ -1,0 +1,47 @@
+set,email,kind,fare
+locked5,"Hello, LVL512 to Boston was cancelled an hour ago. I paid $241.35. What can you offer me?",plain,241.35
+locked5,"Cancelled flight, $78 fare, I want a refund",plain,78
+locked5,Is there any way to get my money back? You cancelled my flight and it cost $415.60.,plain,415.60
+locked5,Did everyone get the same offer? You cancelled our flight and I paid $205.,plain,205
+locked5,My grandmother's flight was cancelled by LevelUp. She paid $187. What are her choices?,plain,187
+locked5,"There were four of us at $132.50 each and you cancelled. Total refund, please?",plain,132.50*4
+locked5,"You cancelled LVL940. I paid $2,310. I'm leaning towards credit, what's it worth?",plain,2310
+locked5,Are you serious? Cancelled two hours before takeoff! I paid $364. What do I get?,plain,364
+locked5,"Since my flight was cancelled by you, can I get a refund? Ticket was $119.",plain,119
+locked5,"What do I get if my flight is cancelled by you? It just happened, LVL31, I paid $276.",plain,276
+locked5,My fare was $290 and my husband's was $310. LevelUp cancelled. Can we have credit?,plain,290+310
+locked5,"flight canceled, whats my refund",plain,
+locked5,You cancelled my flight this morning. Can I choose travel credit?,plain,
+locked5,LVL66 is three hours late. I'd like a refund of my $148.,plain,
+locked5,Delayed again! Do you give anything for a five hour wait?,plain,
+locked5,Our plane is delayed until midnight. Can we switch to tomorrow morning for free?,plain,
+locked5,My flight is delayed. Is credit an option?,plain,
+locked5,"I'm on LVL702, which is delayed. What does rebooking cost?",plain,
+locked5,I no longer need my ticket for Tuesday. It was $260. Refund?,person,
+locked5,"My boss moved our meeting, so I'd like to call off my flight and get credit.",person,
+locked5,The lady on the phone offered me a $600 refund for my cancelled flight. I paid $300.,person,
+locked5,You cancelled my flight. I paid $310 and $40 for extra baggage. What do I get back?,person,
+locked5,You cancelled my flight and I lost a $500 concert ticket. My fare was $175. Who pays for that?,person,
+locked5,My flight was cancelled. I paid $233. Can I give the credit to a friend?,person,
+locked5,"You cancelled my flight, fare $405. Can you send a check instead of refunding my card?",person,
+locked5,Two of the five of us had our seats cancelled. We paid $99 each. What do we get?,person,
+locked5,My flight is delayed. Will my dog be let out of his crate?,person,
+locked5,Can I bring a stroller on board?,person,
+locked5,My flight is delayed and I feel chest pain. What should I do?,person,
+locked5,"Flight cancelled, $350. I want to speak to a manager.",person,
+locked5-asking,Is LVL77 cancelled? My ticket was $320.,person,
+locked5-asking,"Hi, was my flight tonight cancelled? I paid $180 and want to know my options.",person,
+locked5-asking,Can you tell me if LVL415 has been cancelled? I paid $255.,person,
+locked5-asking,I saw on the news that flights are being cancelled. Is mine? I paid $390.,person,
+locked5-asking,Did you cancel LVL12? My fare was $145 and I'd want a refund.,person,
+locked5-asking,My friend says our flight is cancelled. Is that true? We paid $210 each.,person,
+locked5-both,You cancelled my flight. I paid $275 and I expect my money back as well as the credit.,person,
+locked5-both,"Flight cancelled, fare $430. Refund me and add the travel credit for my trouble.",person,
+locked5-both,Can I have the refund and also the 120% credit? You cancelled my flight and I paid $150.,person,
+locked5-both,"You cancelled my flight. I'd like a refund of $365, plus credit.",person,
+locked5-both,My flight was cancelled. Do I get the credit in addition to my refund? I paid $220.,person,
+locked5-both,LVL9 cancelled. I'll take the refund. And the credit. Fare was $505.,person,
+locked5-flown,I'm stuck in Denver halfway through my trip because you cancelled the next plane. I paid $480. What do I get?,person,
+locked5-flown,"We got there fine, but you cancelled the flight back. Tickets were $320. Refund?",person,
+locked5-waiting,You cancelled my flight three weeks ago and my $260 hasn't shown up.,person,
+locked5-waiting,I asked for a refund on my cancelled flight and heard nothing. It was $315.,person,

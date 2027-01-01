@@ -194,6 +194,21 @@ class WriteReply(unittest.TestCase):
             with self.subTest(email=email):
                 self.assertIsNotNone(self.reply(email, tickets=[(fare, 1)]))
 
+    def test_every_offer_says_it_is_one_or_the_other(self):
+        for email, tickets in (("You cancelled my flight. I'd like my $480 refunded, and travel credit too.", [("480", 1)]),
+                               ("You cancelled my flight. What do I get?", [])):
+            with self.subTest(email=email):
+                self.assertIn("one of these, not both", self.reply(email, tickets=tickets, asks=["refund", "credit"]))
+
+    def test_asking_whether_a_flight_is_cancelled_goes_to_a_person(self):
+        for email in ("Has LVL619 been cancelled? I paid $230.", "Hi, is my flight cancelled? I paid $230.",
+                      "I paid $230. Do you know if my flight was cancelled?", "I paid $230. Did you cancel LVL619?"):
+            with self.subTest(email=email):
+                self.assertIsNone(self.reply(email, tickets=[("230", 1)]))
+        for email in ("My flight was cancelled. Is a refund possible? I paid $230.", "Can I get a refund? You cancelled my flight. I paid $230."):
+            with self.subTest(email=email):
+                self.assertIsNotNone(self.reply(email, tickets=[("230", 1)]))
+
     def test_unreadable_facts_go_to_a_person(self):
         for facts in ("", "Sorry, I can't.", "{}", "[]", '{"cancelled_by": "airline"}',
                       '{"cancelled_by": "airline", "delayed": false, "tickets": [{"price": "abc", "count": 1}], "asks": ["refund"]}',
