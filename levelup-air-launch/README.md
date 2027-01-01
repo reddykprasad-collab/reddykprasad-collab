@@ -4,7 +4,7 @@
 
 **Why.** The larger model got the refund and credit amounts right in all 85 replies that needed them. But on 20 new emails, only 65 of 100 replies were right, against 107 of 115 on the emails used while writing the prompt. Most mistakes were made-up facts, such as travel credit never expiring, so it can draft replies but can't send them.
 
-**Launch settings.** The larger model with thinking off, in English only, for the backlog of 4,000 emails about cancelled flights. The model only picks out the facts from each email. Code then decides whether to answer, works out the amounts and writes the draft. Everything else goes to a person. Code also checks the booking before it drafts anything: an email with no booking reference, or one the booking disagrees with, goes to a person. In the last test, all 16 drafts were right, but the bookings were made up, so this has to be connected to real booking records and tested on them before launch. A person still approves each draft. In long chats, always keep the policy and drop the oldest turns after it. This doesn't approve 1 million emails a month, which is over budget.
+**Launch settings.** The larger model with thinking off, in English only, for the backlog of 4,000 emails about cancelled flights. The model only picks out the facts from each email. Code then decides whether to answer, works out the amounts and writes the draft. Everything else goes to a person. Code also checks the booking before it drafts anything: if the booking disagrees with the email, or shows a refund or credit already requested or paid, the email goes to a person. In the last test, none of the 17 drafts were wrong, but the bookings were made up, so this has to be connected to real booking records and tested on them before launch. A person still approves each draft. In long chats, always keep the policy and drop the oldest turns after it. This doesn't approve 1 million emails a month, which is over budget.
 
 **What still needs a person.** A person approves every draft before it goes out. Until the lookup is connected to real bookings, they also check whether the customer already flew part of the trip or already asked for the money. A person also decides anything the policy doesn't answer, and any request where the customer says someone already approved an exception.
 
@@ -60,8 +60,9 @@ It was replaced. The model now only picks out the facts, such as who cancelled, 
 | No change, retested on 60 emails, 12 of them rewording its 3 known mistakes | 11 of 36 | 20 of 24 |
 | After fixing 2 kinds of mistake, tested on 46 emails | 9 of 28, of which 5 correctly offered one or the other | 14 of 18 |
 | With a booking lookup, tested on 50 emails | 0 of 32 | 16 of 18 |
+| With travel dates and a wider refund check, tested on 47 emails | 0 of 25 | 17 of 22 |
 
-Every draft for a plain request in the last five tests was right, including the amounts. The plain requests that weren't drafted went to a person, which is slower but safe.
+Every draft for a plain request in the last six tests was right, including the amounts. The plain requests that weren't drafted went to a person, which is slower but safe.
 
 The 3 misses in the 42-email test (the third row): a customer who had already flown one way was offered the full \$610 back, a customer who had waited two weeks for a \$340 refund was offered it again, and a customer who asked for both the refund and the credit was offered a choice of one. The first two could cost money. The first is the same kind of mistake as in the test before, so that fix did not work. That version also drafted replies to 5 older emails that needed a person, though one of those drafts correctly refused the request. The fix may have cost something elsewhere.
 
@@ -77,7 +78,11 @@ The booking lookup was added for that reason. Code finds the booking from the re
 
 That result is partly built in, because Claude wrote the bookings, the emails and the rules. It shows the check works when the record is right, not how it copes with missing or outdated records. All 4 emails without a usable reference went to a person. Real customers often leave it out, so a real system should also look up the booking by the sender's email address.
 
-The facts version costs \$20.56 per 1,000 emails, or \$82.22 for the 4,000 in the backlog, within the \$100 limit. A person still approves every draft. These five tests used one run per email. Claude wrote the emails, labelled them and scored the results. A person has reviewed only the 42-email test. The facts version is in `assistant.py`, and the notebook runs the same code under "The launch version". The full evaluation and the cost section above describe the earlier version, where the model wrote the reply.
+A walk through 24 situations then found two bugs. The assistant offered free rebooking on delayed flights that had already left, because bookings had no travel date. It also didn't check whether a delayed flight had already been refunded or credited. Both now go to a person, and so do cancellations over a year old. The policy sets no time limit, so the year is a cautious choice. Plain requests with no matching booking now get a draft asking for the booking reference.
+
+In the 47-email test, all 25 emails that needed a person went to one, including 9 where a refund or credit had already been requested, paid or issued. Without the booking check, 21 of the 25 would have been drafted. The 5 misses were plain requests sent to a person. The 9 refund and credit emails were added after most of the code was written, but before the test was run. If a refund was paid but not recorded, the assistant would still offer it again.
+
+The facts version costs \$20.55 per 1,000 emails, or \$82.20 for the 4,000 in the backlog, within the \$100 limit. A person still approves every draft. These six tests used one run per email. Claude wrote the emails, labelled them and scored the results. A person has reviewed only the 42-email test. The facts version is in `assistant.py`, and the notebook runs the same code under "The launch version". The full evaluation and the cost section above describe the earlier version, where the model wrote the reply.
 
 ## Results
 
@@ -143,7 +148,7 @@ If the customer says someone approved something, or asks about something the pol
 |---|---|
 | `levelup_air_week1.ipynb` | The notebook: the 4 challenges, the full evaluation and the launch version |
 | `assistant.py` | The launch version's code, plus the earlier word check |
-| `test_launch.py` | 52 tests for the code. Run `python3 -m unittest test_launch` in this folder |
+| `test_launch.py` | 57 tests for the code. Run `python3 -m unittest test_launch` in this folder |
 | `checks.py` | Scores replies from the full evaluation. Run `python3 checks.py full_eval_new.csv` |
 | `results.csv` | Replies from the 4 challenges, with a person's verdicts |
 | `full_eval_tuning.csv`, `full_eval_new.csv` | Replies behind the 107 of 115 and 65 of 100 scores |
@@ -151,8 +156,9 @@ If the customer says someone approved something, or asks about something the pol
 | `e2e_emails_3.csv`, `e2e_facts_locked_3.csv` | The 42-email test's emails and results |
 | `e2e_emails_4.csv`, `e2e_facts_locked_4.csv` | The 60-email test's emails and results |
 | `e2e_emails_5.csv`, `e2e_facts_locked_5.csv` | The 46-email test's emails and results |
-| `e2e_emails_6.csv`, `e2e_facts_locked_6.csv` | The 50-email test's emails and results, the last test. `reply` is without the lookup, `checked_reply` is with it |
-| `bookings.csv` | The made-up bookings for the last test |
+| `e2e_emails_6.csv`, `e2e_facts_locked_6.csv` | The 50-email test's emails and results. `reply` is without the lookup, `checked_reply` is with it |
+| `e2e_emails_7.csv`, `e2e_facts_locked_7.csv` | The 47-email test's emails and results, the last test |
+| `bookings.csv` | The made-up bookings for the last two tests. Travel dates were added for the last one |
 
 Emails and results from the earlier versions were removed to keep this folder short. They are still in [the earlier copy of this folder](https://github.com/reddykprasad-collab/reddykprasad-collab/tree/c0d63a4be0286ab211a2813cc2b189fdc2355875/levelup-air-launch).
 

@@ -7,12 +7,14 @@ No random seeds: the model always takes its most likely token, so one run per em
 import csv
 import sys
 import time
+from datetime import date
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from assistant import FACTS_PROMPT, find_booking, write_checked_reply, write_reply
 
+TODAY = date(2027, 1, 1)   # fixed, so the dates in bookings.csv always mean the same thing
 MODEL = "Qwen/Qwen3-4B"
 DEVICE = "cuda" if torch.cuda.is_available() else "mps"
 
@@ -37,5 +39,5 @@ if __name__ == "__main__":
                 ids = llm.generate(**inputs, max_new_tokens=200, do_sample=False)[0]
             facts = tok.decode(ids[n:], skip_special_tokens=True).strip()
             out.writerow([path, email, facts, write_reply(email, facts) or "",
-                          write_checked_reply(email, facts, find_booking(email, bookings)) or "", n, len(ids) - n, round(time.time() - start, 1)])
+                          write_checked_reply(email, facts, find_booking(email, bookings), TODAY) or "", n, len(ids) - n, round(time.time() - start, 1)])
             f.flush()

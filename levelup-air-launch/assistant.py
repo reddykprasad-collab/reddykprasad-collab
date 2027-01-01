@@ -1,6 +1,7 @@
 """The parts of the assistant that code should do, not the model."""
 import json
 import re
+from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
 
@@ -90,6 +91,8 @@ RISKY = re.compile(r"%|\bboth\b|refund (and|plus) (the |a |my )?(travel )?credit
 DELAY_REPLY = "We don't offer refunds or credit for a delayed flight, but you can rebook for free. Would you like to rebook?"
 ASK_FARE = ("You can choose one of these, not both: a full refund to your original payment method, or travel credit worth 120% of your fare. "
             "What did you pay for your ticket?")
+ASK_REFERENCE = ("We couldn't find your booking from this email. Please reply with your booking reference. "
+                 "It's LU followed by 4 numbers, such as LU1234.")
 
 
 def offer(*fares):
@@ -109,7 +112,7 @@ def write_reply(email, facts):
         return None
     if by == "nobody" and delayed is True:
         return DELAY_REPLY
-    if by != "airline" or delayed is not False or "rebook" in asks:
+    if by != "airline" or "rebook" in asks:
         return None
     # Every amount in the email has to be a ticket price, and every price has to be in the email.
     stated = {Decimal(a.replace(",", "")) for pair in re.findall(r"\$\s?(\d[\d,]*(?:\.\d+)?)|(\d[\d,]*(?:\.\d+)?) dollars", email) for a in pair if a}
@@ -124,20 +127,30 @@ def write_reply(email, facts):
     return offer(*[price for price, n in tickets for _ in range(n)])
 
 
+def booking_refs(email):
+    return {"LU" + n for n in re.findall(r"\bLU[ -]?(\d{4})\b", email.upper())}
+
+
 def find_booking(email, bookings):
     """The one booking this email names, or None. bookings maps a reference to its row in bookings.csv."""
-    refs = set(re.findall(r"\bLU\d{4}\b", email.upper()))
+    refs = booking_refs(email)
     return bookings.get(refs.pop()) if len(refs) == 1 else None
 
 
-def write_checked_reply(email, facts, booking):
+def write_checked_reply(email, facts, booking, today):
     """write_reply, but only when the booking agrees. None sends the email to a person."""
     draft = write_reply(email, facts)
-    if draft is None or booking is None or set(re.findall(r"\bLVL\d+\b", email.upper())) - {booking["flight"]}:
+    if draft is None or len(booking_refs(email)) > 1:
         return None
-    if draft == DELAY_REPLY:
-        return draft if booking["status"] == "delayed" else None
-    if (booking["status"], booking["flown"], booking["payout"]) != ("cancelled", "no", "none"):
+    if booking is None:
+        return ASK_REFERENCE
+    if set(re.findall(r"\bLVL\d+\b", email.upper())) - {booking["flight"]} or booking["payout"] != "none":
+        return None
+    flies = date.fromisoformat(booking["date"])
+    if draft == DELAY_REPLY:   # free rebooking is no use once the flight has left
+        return draft if booking["status"] == "delayed" and flies >= today else None
+    # The policy has no time limit. A year is our own cautious choice.
+    if (booking["status"], booking["flown"]) != ("cancelled", "no") or flies < today - timedelta(days=365):
         return None
     right = offer(booking["paid"])
     return right if draft in (right, ASK_FARE) else None

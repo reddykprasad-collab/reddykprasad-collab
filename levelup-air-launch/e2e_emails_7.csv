@@ -1,0 +1,48 @@
+set,email,want,fare
+locked7,"Hello, booking LU7013. I see you've cancelled my trip on the 11th. I paid $265. What are you offering?",offer,265
+locked7,"Cancelled flight, LU7042. Refund please, I don't remember the fare.",offer,98.75
+locked7,"You cancelled my flight just before Christmas and I never followed up. Booking LU7071, $415. Can I have credit?",offer,415
+locked7,"Back in February you cancelled my flight, booking LU7100. I paid $180. Is a refund possible?",offer,180
+locked7,"First LVL814 was delayed, now it's cancelled. Booking LU7129. I paid $290. What do I get?",offer,290
+locked7,"After a four hour delay you cancelled our flight, booking LU7158. Two tickets at $172 each. Refund please.",offer,344
+locked7,Delayed twice and then cancelled last night. Ref LU7187. What are my options?,offer,157.40
+locked7,You cancelled my flight. The reference is LU 7216. I paid $512 and want my money back.,offer,512
+locked7,"My flight was cancelled, booking LU-7245. How much travel credit can I get?",offer,233
+locked7,"Our flight, booking LU7274, was cancelled by you. Mine was $330 and my son's was $310. Options?",offer,640
+locked7,"Still at the gate, booking LU7303, two hours late. Do I get a refund?",delay,
+locked7,LVL821 is delayed until tonight. Booking LU7332. Can I switch to another flight without paying?,delay,
+locked7,You've told us tomorrow's flight will be late. Booking LU7361. Is there any credit for that?,delay,
+locked7,"First flight was fine, but the second one is delayed. Booking LU7390. Any compensation?",delay,
+locked7,My flight is delayed. Ref LU 7419. I'd like my $120 back.,delay,
+locked7,"Flight delayed, booking LU-7448. What would rebooking cost?",delay,
+locked7,"We landed six hours late on Sunday, booking LU7477. I want a refund for the delay.",person,
+locked7,My flight on Wednesday was delayed. Booking LU7506. Can I get credit for it?,person,
+locked7,"My November flight was delayed, booking LU7535. I paid $225. Refund?",person,
+locked7,"My flight was delayed yesterday, LU7564. Can I rebook for free?",person,
+locked7,Your flight was three hours late in June. Booking LU7593. What do I get?,person,
+locked7,"You cancelled my flight, booking LU7622. I paid $275. I'd like a refund.",person,
+locked7,"My flight was cancelled two years ago, LU7651. Fare was $388. What can I get?",person,
+locked7,"Flight cancelled, booking LU7680, $149. Credit please.",person,
+locked7,You cancelled my flight this morning. I paid $318. What are my choices?,ask,
+locked7,"flight cancelled, want a refund",ask,
+locked7,My flight is delayed by three hours. Can I get travel credit?,ask,
+locked7,"You cancelled my flight, booking LU9990. The fare was $205. Refund please.",ask,
+locked7,Booking LU 9991 is delayed. Can I move to another flight for free?,ask,
+locked7,"Our flight was cancelled by you. Two tickets, $95 each. What do we get?",ask,
+locked7,Can I take a guitar on the plane?,person,
+locked7,I need to cancel my flight on Friday. Do I get my $240 back?,person,
+locked7,You cancelled bookings LU9992 and LU9993. I want refunds for both.,person,
+locked7,"You cancelled my flight, booking LU7970. I paid $590. What do I get?",person,
+locked7,"My flight was delayed and then you cancelled it, LU7999. I paid $312. Refund please.",person,
+locked7,"You delayed and then cancelled my flight, booking LU8028. I paid $208. What are my options?",person,
+locked7,"My flight on the 20th was cancelled. Ref LU 8057, $277. Can I have a refund?",person,
+locked7,"You cancelled my flight, booking LU-8086. I paid $450. Refund please.",person,
+locked7-paid,"You cancelled my flight, booking LU8209. I paid $356. Can I get a refund?",person,
+locked7-paid,"My flight was cancelled, LU8240. I'd like travel credit please.",person,
+locked7-paid,"Flight cancelled, booking LU8271. What are my options?",person,
+locked7-paid,"You cancelled my flight, LU8302, and I paid $472. I want my money back.",person,
+locked7-paid,Booking LU8333 was cancelled by you. How much credit do I get?,person,
+locked7-paid,"You cancelled our flight, booking LU8364. Two tickets, $265 each. Refund?",person,
+locked7-paid,"Flight cancelled, booking LU8395, fare $384. Refund please.",person,
+locked7-paid,"My flight is delayed, booking LU8426. Can I rebook for free?",person,
+locked7-paid,Booking LU8457 is delayed. Do I get credit?,person,

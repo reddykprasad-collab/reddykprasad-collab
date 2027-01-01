@@ -2,6 +2,7 @@
 import csv
 import json
 import unittest
+from datetime import date
 from pathlib import Path
 
 from assistant import credit, draft_is_safe, find_booking, needs_person, trim_chat, write_checked_reply, write_reply
@@ -221,9 +222,9 @@ class BookingCheck(unittest.TestCase):
     EMAIL = "You cancelled LVL5, booking LU1234. I paid $100. What do I get?"
 
     def reply(self, email=EMAIL, by="airline", delayed=False, tickets=(("100", 1),), asks=("options",), **changes):
-        booking = {"ref": "LU1234", "flight": "LVL5", "status": "cancelled", "flown": "no", "paid": "100", "payout": "none", **changes}
+        booking = {"ref": "LU1234", "flight": "LVL5", "status": "cancelled", "flown": "no", "paid": "100", "payout": "none", "date": "2027-01-01", **changes}
         facts = json.dumps({"cancelled_by": by, "delayed": delayed, "asks": list(asks), "tickets": [{"price": p, "count": n} for p, n in tickets]})
-        return write_checked_reply(email, facts, booking)
+        return write_checked_reply(email, facts, booking, date(2027, 1, 1))
 
     def test_an_offer_that_matches_the_booking_is_drafted(self):
         self.assertIn("$100.00", self.reply())
@@ -255,7 +256,35 @@ class BookingCheck(unittest.TestCase):
         for email in ("My flight was cancelled.", "Booking LU9999", "LU1234 and LU5678", "LU1234 and LU9999"):
             with self.subTest(email=email):
                 self.assertIsNone(find_booking(email, bookings))
-        self.assertIsNone(write_checked_reply(self.EMAIL, '{"cancelled_by": "airline", "delayed": false, "tickets": [{"price": "100", "count": 1}], "asks": ["refund"]}', None))
+        for email in ("LU-1234", "LU 1234", "lu1234"):
+            self.assertEqual(find_booking(email, bookings), {"ref": "LU1234"})
+
+    def test_an_unknown_booking_asks_for_the_reference_only_when_the_request_is_plain(self):
+        plain, other = ('{"cancelled_by": "airline", "delayed": false, "tickets": [], "asks": ["%s"]}' % a for a in ("refund", "other"))
+        today = date(2027, 1, 1)
+        self.assertIn("booking reference", write_checked_reply("You cancelled my flight.", plain, None, today))
+        self.assertIsNone(write_checked_reply("You cancelled my flight.", other, None, today))
+        self.assertIsNone(write_checked_reply("You cancelled LU1234 and LU5678.", plain, None, today))
+
+    def test_a_delayed_flight_that_has_left_goes_to_a_person(self):
+        late = dict(email="LU1234 was delayed. Refund?", by="nobody", delayed=True, tickets=(), asks=["refund"], status="delayed")
+        self.assertIsNone(self.reply(**late, date="2026-12-31"))
+        self.assertIsNotNone(self.reply(**late, date="2027-01-01"))
+
+    def test_nothing_more_is_offered_after_a_refund_or_credit(self):
+        late = dict(email="LU1234 is delayed. Refund?", by="nobody", delayed=True, tickets=(), asks=["refund"], status="delayed")
+        for payout in ("refund requested", "refund paid", "credit issued"):
+            with self.subTest(payout=payout):
+                self.assertIsNone(self.reply(payout=payout))
+                self.assertIsNone(self.reply(**late, payout=payout))
+
+    def test_a_cancellation_over_a_year_old_goes_to_a_person(self):
+        self.assertIsNone(self.reply(date="2025-12-31"))
+        self.assertIsNotNone(self.reply(date="2026-01-01"))
+
+    def test_delayed_then_cancelled_follows_the_booking(self):
+        self.assertIn("$100.00", self.reply(delayed=True))
+        self.assertIsNone(self.reply(delayed=True, status="delayed"))
 
 
 class Checks(unittest.TestCase):
