@@ -34,4 +34,4 @@ Client work spans PDURS clinical trial platforms, digital medicine and patient a
 
 Michigan Ross MBA
 
-**[LinkedIn](https://linkedin.com/in/prasadreddy)** · **[landpmjob.com](https://landpmjob.com)**
+**[LinkedIn](https://www.linkedin.com/in/prasad-09/)** · **[landpmjob.com](https://landpmjob.com)**
