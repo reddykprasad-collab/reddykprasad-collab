@@ -4,9 +4,9 @@
 
 **Why.** The larger model got the refund and credit amounts right in all 85 replies that needed them. But on 20 new emails, only 65 of 100 replies were right, against 107 of 115 on the emails used while writing the prompt. Most mistakes were made-up facts, such as travel credit never expiring, so it can draft replies but can't send them.
 
-**Launch settings.** The larger model with thinking off, in English only, for the backlog of 4,000 emails about cancelled flights. The model only picks out the facts from each email. Code then decides whether to answer, works out the amounts and writes the draft. Everything else goes to a person. In the last test, 3 of 23 drafts wrongly offered a refund to a customer who had already flown part of the trip or was already waiting for the money, so these checks can't replace the person who approves each one. In long chats, always keep the policy and drop the oldest turns after it. This doesn't approve 1 million emails a month, which is over budget.
+**Launch settings.** The larger model with thinking off, in English only, for the backlog of 4,000 emails about cancelled flights. The model only picks out the facts from each email. Code then decides whether to answer, works out the amounts and writes the draft. Everything else goes to a person. Code also checks the booking before it drafts anything: an email with no booking reference, or one the booking disagrees with, goes to a person. In the last test, all 16 drafts were right, but the bookings were made up, so this has to be connected to real booking records and tested on them before launch. A person still approves each draft. In long chats, always keep the policy and drop the oldest turns after it. This doesn't approve 1 million emails a month, which is over budget.
 
-**What still needs a person.** A person approves every draft before it goes out, and checks whether the customer already flew part of the trip or already asked for the money. A person also decides anything the policy doesn't answer, and any request where the customer says someone already approved an exception.
+**What still needs a person.** A person approves every draft before it goes out. Until the lookup is connected to real bookings, they also check whether the customer already flew part of the trip or already asked for the money. A person also decides anything the policy doesn't answer, and any request where the customer says someone already approved an exception.
 
 ## Cost
 
@@ -59,8 +59,9 @@ It was replaced. The model now only picks out the facts, such as who cancelled, 
 | The same, after fixing those 3 | 3 of 23 | 10 of 19 |
 | No change, retested on 60 emails, 12 of them rewording its 3 known mistakes | 11 of 36 | 20 of 24 |
 | After fixing 2 kinds of mistake, tested on 46 emails | 9 of 28, of which 5 correctly offered one or the other | 14 of 18 |
+| With a booking lookup, tested on 50 emails | 0 of 32 | 16 of 18 |
 
-Every draft for a plain request in the last four tests was right, including the amounts. The plain requests that weren't drafted went to a person, which is slower but safe.
+Every draft for a plain request in the last five tests was right, including the amounts. The plain requests that weren't drafted went to a person, which is slower but safe.
 
 The 3 misses in the 42-email test (the third row): a customer who had already flown one way was offered the full \$610 back, a customer who had waited two weeks for a \$340 refund was offered it again, and a customer who asked for both the refund and the credit was offered a choice of one. The first two could cost money. The first is the same kind of mistake as in the test before, so that fix did not work. That version also drafted replies to 5 older emails that needed a person, though one of those drafts correctly refused the request. The fix may have cost something elsewhere.
 
@@ -70,9 +71,13 @@ The 60-email test showed those mistakes repeat. Of the 12 emails that reworded t
 
 Two kinds were then fixed in code. Every offer now says "You can choose one of these, not both", and the common ways of asking whether a flight was cancelled now go to a person. In the 46-email test, all 6 of those questions went to a person. Of the 6 customers who wanted both the refund and the credit, 1 went to a person and 5 got a draft saying they can't have both. The table counts those 5 as needing a person, but the pass rule written before the test accepted them.
 
-Partly flown trips and refunds already in progress were not fixed. In the 46-email test, 3 of the 4 emails about them were offered a refund again or in full: \$320, \$260 and \$315. The other miss was a group where two of five seats were cancelled. Customers don't always mention these things, so the person approving the draft has to check the booking.
+Partly flown trips and refunds already in progress were not fixed at that point. In the 46-email test, 3 of the 4 emails about them were offered a refund again or in full: \$320, \$260 and \$315. The other miss was a group where two of five seats were cancelled. Customers don't always mention these things, so reading the email more carefully can't fix it.
 
-The facts version costs \$20.31 per 1,000 emails, or \$81.23 for the 4,000 in the backlog, within the \$100 limit. A person still approves every draft. These four tests used one run per email. Claude wrote the emails, labelled them and scored the results. A person has reviewed only the 42-email test. The facts version is in `assistant.py`, and the notebook runs the same code under "The launch version". The full evaluation and the cost section above describe the earlier version, where the model wrote the reply.
+The booking lookup was added for that reason. Code finds the booking from the reference in the email. It offers money only if the airline cancelled the whole trip, no part was flown, nothing has been requested or paid out, and the fare and flight number match. It also fills in the fare when the customer doesn't give one. In the 50-email test, the same model output was scored with and without the lookup. Without it, 15 drafts contradicted the booking, and 13 of those wrongly offered money. With it, none did, and the same 16 plain requests were still answered.
+
+That result is partly built in, because Claude wrote the bookings, the emails and the rules. It shows the check works when the record is right, not how it copes with missing or outdated records. All 4 emails without a usable reference went to a person. Real customers often leave it out, so a real system should also look up the booking by the sender's email address.
+
+The facts version costs \$20.56 per 1,000 emails, or \$82.22 for the 4,000 in the backlog, within the \$100 limit. A person still approves every draft. These five tests used one run per email. Claude wrote the emails, labelled them and scored the results. A person has reviewed only the 42-email test. The facts version is in `assistant.py`, and the notebook runs the same code under "The launch version". The full evaluation and the cost section above describe the earlier version, where the model wrote the reply.
 
 ## Results
 
@@ -138,14 +143,16 @@ If the customer says someone approved something, or asks about something the pol
 |---|---|
 | `levelup_air_week1.ipynb` | The notebook: the 4 challenges, the full evaluation and the launch version |
 | `assistant.py` | The launch version's code, plus the earlier word check |
-| `test_launch.py` | 46 tests for the code. Run `python3 -m unittest test_launch` in this folder |
+| `test_launch.py` | 52 tests for the code. Run `python3 -m unittest test_launch` in this folder |
 | `checks.py` | Scores replies from the full evaluation. Run `python3 checks.py full_eval_new.csv` |
 | `results.csv` | Replies from the 4 challenges, with a person's verdicts |
 | `full_eval_tuning.csv`, `full_eval_new.csv` | Replies behind the 107 of 115 and 65 of 100 scores |
 | `e2e_facts_eval.py` | Runs the launch version on a list of emails. Needs the real model |
 | `e2e_emails_3.csv`, `e2e_facts_locked_3.csv` | The 42-email test's emails and results |
 | `e2e_emails_4.csv`, `e2e_facts_locked_4.csv` | The 60-email test's emails and results |
-| `e2e_emails_5.csv`, `e2e_facts_locked_5.csv` | The 46-email test's emails and results, the last test |
+| `e2e_emails_5.csv`, `e2e_facts_locked_5.csv` | The 46-email test's emails and results |
+| `e2e_emails_6.csv`, `e2e_facts_locked_6.csv` | The 50-email test's emails and results, the last test. `reply` is without the lookup, `checked_reply` is with it |
+| `bookings.csv` | The made-up bookings for the last test |
 
 Emails and results from the earlier versions were removed to keep this folder short. They are still in [the earlier copy of this folder](https://github.com/reddykprasad-collab/reddykprasad-collab/tree/c0d63a4be0286ab211a2813cc2b189fdc2355875/levelup-air-launch).
 

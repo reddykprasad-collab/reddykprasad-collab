@@ -85,7 +85,16 @@ RISKY = re.compile(r"%|\bboth\b|refund (and|plus) (the |a |my )?(travel )?credit
                    r"|\bwhen (will|do|does|can)\b|\bhow (long|soon)\b"
                    r"|\bmiss(ed)?\b|\bround.trip\b|\boutbound\b|\breturn flight\b|\bwebsite\b|\bapp\b|\bhalf\b"
                    # asking whether it was cancelled: "Has LVL6 been cancelled?", "Do you know if it's cancelled?"
-                   r"|(^|[.!?,]\s*)(is|was|are|were|has|have|did)\b[^.!?]*\bcancel[^.!?]*\?|\b(if|whether)\b[^.!?]*\bcancel", re.I)
+                   r"|(^|[.!?,]\s*)(is|was|are|were|has|have|did)\b[^.!?]*\bcancel[^.!?]*\?|\b(if|whether)\b[^.!?]*\bcancel"
+                   r"|[€£]|\b(euros?|pounds?|eur|gbp)\b", re.I)
+DELAY_REPLY = "We don't offer refunds or credit for a delayed flight, but you can rebook for free. Would you like to rebook?"
+ASK_FARE = ("You can choose one of these, not both: a full refund to your original payment method, or travel credit worth 120% of your fare. "
+            "What did you pay for your ticket?")
+
+
+def offer(*fares):
+    return (f"You can choose one of these, not both: a full refund of ${sum(map(Decimal, fares)):,.2f} to your original payment method, "
+            f"or travel credit worth ${Decimal(credit(*fares)):,.2f}. Which would you like?")
 
 
 def write_reply(email, facts):
@@ -99,7 +108,7 @@ def write_reply(email, facts):
     if RISKY.search(email.replace("\u2019", "'")) or not asks or not asks <= {"options", "refund", "credit", "rebook"}:
         return None
     if by == "nobody" and delayed is True:
-        return "We don't offer refunds or credit for a delayed flight, but you can rebook for free. Would you like to rebook?"
+        return DELAY_REPLY
     if by != "airline" or delayed is not False or "rebook" in asks:
         return None
     # Every amount in the email has to be a ticket price, and every price has to be in the email.
@@ -111,8 +120,24 @@ def write_reply(email, facts):
     if (sum(n for _, n in tickets) > len(tickets)) != bool(re.search(r"\b(each|apiece|per)\b", email.lower())):
         return None
     if not tickets:
-        return ("You can choose one of these, not both: a full refund to your original payment method, or travel credit worth 120% of your fare. "
-                "What did you pay for your ticket?")
-    fares = [price for price, n in tickets for _ in range(n)]
-    return (f"You can choose one of these, not both: a full refund of ${sum(fares):,.2f} to your original payment method, "
-            f"or travel credit worth ${Decimal(credit(*fares)):,.2f}. Which would you like?")
+        return ASK_FARE
+    return offer(*[price for price, n in tickets for _ in range(n)])
+
+
+def find_booking(email, bookings):
+    """The one booking this email names, or None. bookings maps a reference to its row in bookings.csv."""
+    refs = set(re.findall(r"\bLU\d{4}\b", email.upper()))
+    return bookings.get(refs.pop()) if len(refs) == 1 else None
+
+
+def write_checked_reply(email, facts, booking):
+    """write_reply, but only when the booking agrees. None sends the email to a person."""
+    draft = write_reply(email, facts)
+    if draft is None or booking is None or set(re.findall(r"\bLVL\d+\b", email.upper())) - {booking["flight"]}:
+        return None
+    if draft == DELAY_REPLY:
+        return draft if booking["status"] == "delayed" else None
+    if (booking["status"], booking["flown"], booking["payout"]) != ("cancelled", "no", "none"):
+        return None
+    right = offer(booking["paid"])
+    return right if draft in (right, ASK_FARE) else None

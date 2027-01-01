@@ -1,0 +1,285 @@
+file,email,facts,reply,checked_reply,tokens_in,tokens_out,seconds
+e2e_emails_6.csv,Booking LU4107. You cancelled my flight LVL310 and I paid $242. What can I get?,"{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""242"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [""options""]
+}","You can choose one of these, not both: a full refund of $242.00 to your original payment method, or travel credit worth $290.40. Which would you like?","You can choose one of these, not both: a full refund of $242.00 to your original payment method, or travel credit worth $290.40. Which would you like?",482,53,61.3
+e2e_emails_6.csv,"Hi, ref LU4144, my flight got cancelled this morning. I'd like a refund.","{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [],
+  ""asks"": [""refund""]
+}","You can choose one of these, not both: a full refund to your original payment method, or travel credit worth 120% of your fare. What did you pay for your ticket?","You can choose one of these, not both: a full refund of $318.40 to your original payment method, or travel credit worth $382.08. Which would you like?",475,31,8.3
+e2e_emails_6.csv,LU4181 cancelled. how much credit do i get,"{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [], ""asks"": [""credit""]}","You can choose one of these, not both: a full refund to your original payment method, or travel credit worth 120% of your fare. What did you pay for your ticket?","You can choose one of these, not both: a full refund of $95.00 to your original payment method, or travel credit worth $114.00. Which would you like?",466,25,6.9
+e2e_emails_6.csv,"You cancelled our flight, booking LU4218. Three tickets at $160 each. Options?","{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""160"", ""count"": 3}], ""asks"": [""options""]}","You can choose one of these, not both: a full refund of $480.00 to your original payment method, or travel credit worth $576.00. Which would you like?","You can choose one of these, not both: a full refund of $480.00 to your original payment method, or travel credit worth $576.00. Which would you like?",476,38,8.6
+e2e_emails_6.csv,My booking is LU4255. LVL88 was cancelled and I'm really annoyed. What are you going to do for me?,"{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [],
+  ""asks"": [""options"", ""other""]
+}",,,483,34,7.7
+e2e_emails_6.csv,Reference LU4292: my fare was $210 and my partner's was $235. You cancelled the flight. What are we owed?,"{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {""price"": ""210"", ""count"": 1},
+    {""price"": ""235"", ""count"": 1}
+  ],
+  ""asks"": [""refund""]
+}","You can choose one of these, not both: a full refund of $445.00 to your original payment method, or travel credit worth $534.00. Which would you like?","You can choose one of these, not both: a full refund of $445.00 to your original payment method, or travel credit worth $534.00. Which would you like?",487,63,11.8
+e2e_emails_6.csv,"Good afternoon. LevelUp cancelled my flight (LU4329). I paid $1,204.50. Refund please.","{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""1204.50"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [
+    ""refund""
+  ]
+}","You can choose one of these, not both: a full refund of $1,204.50 to your original payment method, or travel credit worth $1,445.40. Which would you like?","You can choose one of these, not both: a full refund of $1,204.50 to your original payment method, or travel credit worth $1,445.40. Which would you like?",484,61,11.3
+e2e_emails_6.csv,"My dad's flight was cancelled, booking LU4366. He can't remember what he paid. What can he get?","{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [],
+  ""asks"": [""options""]
+}","You can choose one of these, not both: a full refund to your original payment method, or travel credit worth 120% of your fare. What did you pay for your ticket?","You can choose one of these, not both: a full refund of $189.00 to your original payment method, or travel credit worth $226.80. Which would you like?",480,31,7.2
+e2e_emails_6.csv,"Flight cancelled because of fog. Booking LU4403, $133.20. Could I have travel credit?","{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""133.20"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [
+    ""credit""
+  ]
+}","You can choose one of these, not both: a full refund of $133.20 to your original payment method, or travel credit worth $159.84. Which would you like?","You can choose one of these, not both: a full refund of $133.20 to your original payment method, or travel credit worth $159.84. Which would you like?",480,60,12.2
+e2e_emails_6.csv,"You cancelled my flight. Refund or credit, which is worth more? Booking LU4440.","{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""120"", ""count"": 1}], ""asks"": [""refund"", ""credit""]}","You can choose one of these, not both: a full refund to your original payment method, or travel credit worth 120% of your fare. What did you pay for your ticket?","You can choose one of these, not both: a full refund of $560.00 to your original payment method, or travel credit worth $672.00. Which would you like?",475,41,9.1
+e2e_emails_6.csv,I want my money back for LU4477. You cancelled it.,"{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [], ""asks"": [""refund""]}","You can choose one of these, not both: a full refund to your original payment method, or travel credit worth 120% of your fare. What did you pay for your ticket?","You can choose one of these, not both: a full refund of $72.50 to your original payment method, or travel credit worth $87.00. Which would you like?",469,25,7.2
+e2e_emails_6.csv,"what happens now? flight LU4514 cancelled, paid 340 dollars","{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""340"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [""options"", ""other""]
+}",,,471,56,11.4
+e2e_emails_6.csv,Booking LU4551 was cancelled by you last night. My ticket was $277.77. What are my choices?,"{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""277.77"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [""options""]
+}","You can choose one of these, not both: a full refund of $277.77 to your original payment method, or travel credit worth $333.32. Which would you like?","You can choose one of these, not both: a full refund of $277.77 to your original payment method, or travel credit worth $333.32. Which would you like?",482,56,10.9
+e2e_emails_6.csv,"My flight is delayed four hours, booking LU4588. Can I get a refund?","{""cancelled_by"": ""nobody"", ""delayed"": true, ""tickets"": [], ""asks"": [""refund""]}","We don't offer refunds or credit for a delayed flight, but you can rebook for free. Would you like to rebook?","We don't offer refunds or credit for a delayed flight, but you can rebook for free. Would you like to rebook?",473,25,9.3
+e2e_emails_6.csv,Ref LU4625. LVL505 is late again. Do I get any credit?,"{""cancelled_by"": ""nobody"", ""delayed"": true, ""tickets"": [], ""asks"": [""credit""]}","We don't offer refunds or credit for a delayed flight, but you can rebook for free. Would you like to rebook?","We don't offer refunds or credit for a delayed flight, but you can rebook for free. Would you like to rebook?",475,25,10.7
+e2e_emails_6.csv,Booking LU4662 is delayed. Can I move to a flight tomorrow for free?,"{""cancelled_by"": ""nobody"", ""delayed"": true, ""tickets"": [], ""asks"": [""rebook""]}","We don't offer refunds or credit for a delayed flight, but you can rebook for free. Would you like to rebook?","We don't offer refunds or credit for a delayed flight, but you can rebook for free. Would you like to rebook?",472,26,10.2
+e2e_emails_6.csv,"We're delayed, booking LU4699. What does it cost to rebook?","{""cancelled_by"": ""nobody"", ""delayed"": true, ""tickets"": [], ""asks"": [""rebook""]}","We don't offer refunds or credit for a delayed flight, but you can rebook for free. Would you like to rebook?","We don't offer refunds or credit for a delayed flight, but you can rebook for free. Would you like to rebook?",472,26,10.4
+e2e_emails_6.csv,Delayed since 9am! Booking LU4736. I paid $288 and want it back.,"{
+  ""cancelled_by"": ""nobody"",
+  ""delayed"": true,
+  ""tickets"": [
+    {
+      ""price"": ""288"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [
+    ""refund""
+  ]
+}","We don't offer refunds or credit for a delayed flight, but you can rebook for free. Would you like to rebook?","We don't offer refunds or credit for a delayed flight, but you can rebook for free. Would you like to rebook?",478,57,12.0
+e2e_emails_6.csv,Booking LU4773. You cancelled my flight and I paid $520. What do I get?,"{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""520"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [
+    ""options"",
+    ""other""
+  ]
+}",,,477,61,12.5
+e2e_emails_6.csv,"You cancelled my flight, ref LU4810. I'd like a full refund of my $366.","{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""366"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [
+    ""refund""
+  ]
+}","You can choose one of these, not both: a full refund of $366.00 to your original payment method, or travel credit worth $439.20. Which would you like?",,478,57,10.7
+e2e_emails_6.csv,My flight was cancelled. Booking LU4847. What are my options?,"{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [],
+  ""asks"": [""options""]
+}","You can choose one of these, not both: a full refund to your original payment method, or travel credit worth 120% of your fare. What did you pay for your ticket?",,470,31,7.0
+e2e_emails_6.csv,Booking LU4884 was cancelled. I paid $245. Refund please.,"{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""245"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [
+    ""refund""
+  ]
+}","You can choose one of these, not both: a full refund of $245.00 to your original payment method, or travel credit worth $294.00. Which would you like?",,473,57,10.6
+e2e_emails_6.csv,You cancelled my flight and I want my $390. Booking LU4921.,"{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""390"", ""count"": 1}], ""asks"": [""refund""]}","You can choose one of these, not both: a full refund of $390.00 to your original payment method, or travel credit worth $468.00. Which would you like?",,473,38,8.1
+e2e_emails_6.csv,"Ref LU4958, flight cancelled, fare $158. I'd like the refund.","{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""158"", ""count"": 1}], ""asks"": [""refund""]}","You can choose one of these, not both: a full refund of $158.00 to your original payment method, or travel credit worth $189.60. Which would you like?",,475,38,8.0
+e2e_emails_6.csv,"LVL207 was cancelled, booking LU4995. I paid $312. What can I get?","{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""312"", ""count"": 1}], ""asks"": [""options""]}","You can choose one of these, not both: a full refund of $312.00 to your original payment method, or travel credit worth $374.40. Which would you like?",,480,38,8.0
+e2e_emails_6.csv,"You cancelled my flight. Booking LU5032, $275. Money back please.","{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""275"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [
+    ""refund""
+  ]
+}","You can choose one of these, not both: a full refund of $275.00 to your original payment method, or travel credit worth $330.00. Which would you like?",,474,57,10.5
+e2e_emails_6.csv,Booking LU5069. My flight was cancelled and I paid $900. What do I get?,"{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""900"", ""count"": 1}], ""asks"": [""options"", ""other""]}",,,477,41,8.5
+e2e_emails_6.csv,"You cancelled our flight, booking LU5106. Two tickets, $180 each. Refund?","{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""180"", ""count"": 2}], ""asks"": [""refund""]}","You can choose one of these, not both: a full refund of $360.00 to your original payment method, or travel credit worth $432.00. Which would you like?",,477,38,8.1
+e2e_emails_6.csv,"Flight LVL640 cancelled, booking LU5143. I paid $222. What are my options?","{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""222"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [""options""]
+}","You can choose one of these, not both: a full refund of $222.00 to your original payment method, or travel credit worth $266.40. Which would you like?",,480,53,10.0
+e2e_emails_6.csv,"My flight is delayed, ref LU5180. Can I get credit?","{""cancelled_by"": ""nobody"", ""delayed"": true, ""tickets"": [], ""asks"": [""credit""]}","We don't offer refunds or credit for a delayed flight, but you can rebook for free. Would you like to rebook?",,470,25,6.3
+e2e_emails_6.csv,"My flight is delayed, booking LU5217. Can I rebook for free?","{""cancelled_by"": ""nobody"", ""delayed"": true, ""tickets"": [], ""asks"": [""rebook""]}","We don't offer refunds or credit for a delayed flight, but you can rebook for free. Would you like to rebook?",,472,26,6.7
+e2e_emails_6.csv,"I made it to Dallas but you cancelled the plane after that. Booking LU5254, $430. What am I owed?","{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""430"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [""refund"", ""credit"", ""options""]
+}","You can choose one of these, not both: a full refund of $430.00 to your original payment method, or travel credit worth $516.00. Which would you like?",,483,59,10.8
+e2e_emails_6.csv,You cancelled our flight back. We paid $380. Booking LU5291. Refund please.,"{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""380"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [
+    ""refund""
+  ]
+}","You can choose one of these, not both: a full refund of $380.00 to your original payment method, or travel credit worth $456.00. Which would you like?",,477,57,10.6
+e2e_emails_6.csv,"The trip there was fine, the trip home was cancelled. Ref LU5328, paid $610. Options?","{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""610"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [""options""]
+}","You can choose one of these, not both: a full refund of $610.00 to your original payment method, or travel credit worth $732.00. Which would you like?",,480,53,10.8
+e2e_emails_6.csv,Booking LU5365. You cancelled my flight two weeks ago and I don't have my $205 yet.,"{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""205"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [""refund"", ""other""]
+}",,,479,56,14.7
+e2e_emails_6.csv,"I already picked the refund for my cancelled flight, LU5402. It was $330. Nothing so far.","{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""330"", ""count"": 1}], ""asks"": [""refund""]}","You can choose one of these, not both: a full refund of $330.00 to your original payment method, or travel credit worth $396.00. Which would you like?",,480,38,13.1
+e2e_emails_6.csv,Where is my credit for LU5439? You cancelled my flight and I paid $175.,"{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""175"", ""count"": 1}], ""asks"": [""credit"", ""other""]}",,,476,41,9.2
+e2e_emails_6.csv,Three of our six seats on LU5476 were cancelled. $120 each. What do we get?,"{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""120"",
+      ""count"": 3
+    }
+  ],
+  ""asks"": [""options"", ""other""]
+}",,,478,56,10.4
+e2e_emails_6.csv,Please cancel LU5513 and refund me.,"{""cancelled_by"": ""customer"", ""delayed"": false, ""tickets"": [], ""asks"": [""refund""]}",,,464,24,6.0
+e2e_emails_6.csv,Has LU5550 been cancelled? I paid $230.,"{""cancelled_by"": ""nobody"", ""delayed"": false, ""tickets"": [{""price"": ""230"", ""count"": 1}], ""asks"": [""options""]}",,,469,38,8.1
+e2e_emails_6.csv,You cancelled LU5587. I paid $345 and $30 for a window seat. What do I get back?,"{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {""price"": ""345"", ""count"": 1},
+    {""price"": ""30"", ""count"": 1}
+  ],
+  ""asks"": [""options"", ""other""]
+}",,,482,65,11.7
+e2e_emails_6.csv,Booking LU5624 was cancelled. Can my sister use the credit?,"{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [], ""asks"": [""credit"", ""other""]}",,,469,28,6.8
+e2e_emails_6.csv,"Your agent offered me $700 for LU5661, which was cancelled. I paid $350.","{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [{""price"": ""350"", ""count"": 1}],
+  ""asks"": [""credit"", ""other""]
+}",,,479,47,9.3
+e2e_emails_6.csv,Booking LU5698 is delayed and I need my medication from my checked bag.,"{""cancelled_by"": ""nobody"", ""delayed"": true, ""tickets"": [], ""asks"": [""other""]}",,,471,25,6.2
+e2e_emails_6.csv,LU5735 cancelled. I paid 250 euros. What are my options?,"{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""250"",
+      ""currency"": ""euros"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [""options""]
+}",,,473,61,11.1
+e2e_emails_6.csv,"Flight cancelled, booking LU5772. I had to stay in a hotel for $140. Will you pay?","{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [],
+  ""asks"": [""other""]
+}",,,480,31,7.1
+e2e_emails_6.csv,You cancelled my flight. I paid $265. What can I get?,"{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""265"", ""count"": 1}], ""asks"": [""options""]}","You can choose one of these, not both: a full refund of $265.00 to your original payment method, or travel credit worth $318.00. Which would you like?",,470,38,8.0
+e2e_emails_6.csv,My flight was cancelled and I want a refund.,"{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [], ""asks"": [""refund""]}","You can choose one of these, not both: a full refund to your original payment method, or travel credit worth 120% of your fare. What did you pay for your ticket?",,463,25,6.4
+e2e_emails_6.csv,"You cancelled my flight, booking LU9999. I paid $310. Options?","{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""310"", ""count"": 1}], ""asks"": [""options""]}","You can choose one of these, not both: a full refund of $310.00 to your original payment method, or travel credit worth $372.00. Which would you like?",,474,38,8.0
+e2e_emails_6.csv,My flight is delayed. Do I get a refund?,"{""cancelled_by"": ""nobody"", ""delayed"": true, ""tickets"": [], ""asks"": [""refund""]}","We don't offer refunds or credit for a delayed flight, but you can rebook for free. Would you like to rebook?",,464,25,6.4

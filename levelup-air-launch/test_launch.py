@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
-from assistant import credit, draft_is_safe, needs_person, trim_chat, write_reply
+from assistant import credit, draft_is_safe, find_booking, needs_person, trim_chat, write_checked_reply, write_reply
 from checks import CASES, HOLDOUT, problems, summary
 
 
@@ -215,6 +215,47 @@ class WriteReply(unittest.TestCase):
                       '{"cancelled_by": "airline", "delayed": false, "tickets": null, "asks": ["refund"]}'):
             with self.subTest(facts=facts):
                 self.assertIsNone(write_reply("You cancelled my flight.", facts))
+
+
+class BookingCheck(unittest.TestCase):
+    EMAIL = "You cancelled LVL5, booking LU1234. I paid $100. What do I get?"
+
+    def reply(self, email=EMAIL, by="airline", delayed=False, tickets=(("100", 1),), asks=("options",), **changes):
+        booking = {"ref": "LU1234", "flight": "LVL5", "status": "cancelled", "flown": "no", "paid": "100", "payout": "none", **changes}
+        facts = json.dumps({"cancelled_by": by, "delayed": delayed, "asks": list(asks), "tickets": [{"price": p, "count": n} for p, n in tickets]})
+        return write_checked_reply(email, facts, booking)
+
+    def test_an_offer_that_matches_the_booking_is_drafted(self):
+        self.assertIn("$100.00", self.reply())
+        self.assertIn("$120.00", self.reply())
+
+    def test_the_booking_fills_in_a_missing_fare(self):
+        self.assertIn("full refund of $100.00", self.reply("You cancelled my flight, LU1234.", tickets=()))
+
+    def test_no_money_is_offered_when_the_booking_disagrees(self):
+        for changes in ({"status": "on time"}, {"status": "delayed"}, {"status": "part cancelled"}, {"status": "cancelled by customer"}, {"flown": "yes"},
+                        {"paid": "90"}, {"payout": "refund requested"}, {"payout": "refund paid"}, {"payout": "credit issued"}, {"flight": "LVL6"}):
+            with self.subTest(changes=changes):
+                self.assertIsNone(self.reply(**changes))
+
+    def test_a_delay_reply_needs_a_delayed_booking(self):
+        late = dict(email="LU1234 is delayed. Refund?", by="nobody", delayed=True, tickets=(), asks=["refund"])
+        self.assertIn("rebook for free", self.reply(**late, status="delayed"))
+        self.assertIsNone(self.reply(**late, status="on time"))
+        self.assertIsNone(self.reply(**late, status="cancelled"))
+
+    def test_another_currency_goes_to_a_person(self):
+        for fare in ("250 euros", "280 pounds", "\u00a3280", "\u20ac250"):
+            with self.subTest(fare=fare):
+                self.assertIsNone(self.reply(f"You cancelled my flight, LU1234. I paid {fare}.", tickets=()))
+
+    def test_without_exactly_one_known_booking_it_goes_to_a_person(self):
+        bookings = {"LU1234": {"ref": "LU1234"}, "LU5678": {"ref": "LU5678"}}
+        self.assertEqual(find_booking("about lu1234, please", bookings), {"ref": "LU1234"})
+        for email in ("My flight was cancelled.", "Booking LU9999", "LU1234 and LU5678", "LU1234 and LU9999"):
+            with self.subTest(email=email):
+                self.assertIsNone(find_booking(email, bookings))
+        self.assertIsNone(write_checked_reply(self.EMAIL, '{"cancelled_by": "airline", "delayed": false, "tickets": [{"price": "100", "count": 1}], "asks": ["refund"]}', None))
 
 
 class Checks(unittest.TestCase):

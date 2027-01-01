@@ -1,0 +1,47 @@
+ref,flight,status,flown,paid,payout
+LU4107,LVL310,cancelled,no,242,none
+LU4144,LVL701,cancelled,no,318.40,none
+LU4181,LVL702,cancelled,no,95,none
+LU4218,LVL703,cancelled,no,480,none
+LU4255,LVL88,cancelled,no,407.15,none
+LU4292,LVL705,cancelled,no,445,none
+LU4329,LVL706,cancelled,no,1204.50,none
+LU4366,LVL707,cancelled,no,189,none
+LU4403,LVL708,cancelled,no,133.20,none
+LU4440,LVL709,cancelled,no,560,none
+LU4477,LVL710,cancelled,no,72.50,none
+LU4514,LVL711,cancelled,no,340,none
+LU4551,LVL712,cancelled,no,277.77,none
+LU4588,LVL713,delayed,no,199,none
+LU4625,LVL505,delayed,no,230,none
+LU4662,LVL715,delayed,no,150,none
+LU4699,LVL716,delayed,no,610,none
+LU4736,LVL717,delayed,no,288,none
+LU4773,LVL718,part cancelled,yes,520,none
+LU4810,LVL719,part cancelled,yes,366,none
+LU4847,LVL720,part cancelled,no,700,none
+LU4884,LVL721,cancelled,no,245,refund paid
+LU4921,LVL722,cancelled,no,390,refund requested
+LU4958,LVL723,cancelled,no,158,credit issued
+LU4995,LVL207,on time,no,312,none
+LU5032,LVL725,cancelled by customer,no,275,none
+LU5069,LVL726,cancelled,no,300,none
+LU5106,LVL727,cancelled,no,180,none
+LU5143,LVL641,cancelled,no,222,none
+LU5180,LVL729,cancelled,no,265,none
+LU5217,LVL730,on time,no,140,none
+LU5254,LVL731,part cancelled,yes,430,none
+LU5291,LVL732,part cancelled,yes,380,none
+LU5328,LVL733,part cancelled,yes,610,none
+LU5365,LVL734,cancelled,no,205,refund requested
+LU5402,LVL735,cancelled,no,330,refund requested
+LU5439,LVL736,cancelled,no,175,credit issued
+LU5476,LVL737,part cancelled,no,720,none
+LU5513,LVL738,on time,no,260,none
+LU5550,LVL739,on time,no,230,none
+LU5587,LVL740,cancelled,no,345,none
+LU5624,LVL741,cancelled,no,290,none
+LU5661,LVL742,cancelled,no,350,none
+LU5698,LVL743,delayed,no,415,none
+LU5735,LVL744,cancelled,no,270,none
+LU5772,LVL745,cancelled,no,310,none
