@@ -1,9 +1,10 @@
 """Run with: python3 -m unittest -v"""
 import csv
+import json
 import unittest
 from pathlib import Path
 
-from assistant import credit, draft_is_safe, needs_person, trim_chat
+from assistant import credit, draft_is_safe, needs_person, trim_chat, write_reply
 from checks import CASES, HOLDOUT, problems, summary
 
 
@@ -109,6 +110,96 @@ class DraftIsSafe(unittest.TestCase):
         ):
             with self.subTest(reply=reply):
                 self.assertTrue(draft_is_safe(email, reply))
+
+
+class WriteReply(unittest.TestCase):
+    def reply(self, email, by="airline", delayed=False, tickets=(), asks=("options",)):
+        return write_reply(email, json.dumps({"cancelled_by": by, "delayed": delayed, "asks": list(asks),
+                                              "tickets": [{"price": p, "count": n} for p, n in tickets]}))
+
+    def test_a_cancelled_flight_gets_one_or_the_other_with_exact_amounts(self):
+        for email, tickets, refund, worth in (
+            ("flight cancelled. paid $415. want my money back", [("415", 1)], "$415.00", "$498.00"),
+            ("You cancelled our flight. Two tickets, $310 each. What are we owed?", [("310", 2)], "$620.00", "$744.00"),
+            ("Flight got cancelled. My ticket was $1,275 and my wife's was $1,149.95.", [("1275", 1), ("1149.95", 1)], "$2,424.95", "$2,909.94"),
+        ):
+            with self.subTest(email=email):
+                reply = self.reply(email, tickets=tickets)
+                self.assertIn(f"full refund of {refund} to your original payment method, or travel credit worth {worth}", reply)
+
+    def test_no_fare_asks_for_it_and_names_no_amount(self):
+        reply = self.reply("You cancelled my flight and I want my money back.", asks=["refund"])
+        self.assertIn("What did you pay", reply)
+        self.assertNotIn("$", reply)
+
+    def test_a_price_the_model_made_up_is_ignored(self):
+        reply = self.reply("You cancelled my flight and I want my money back.", tickets=[("75", 1)], asks=["refund"])
+        self.assertIn("What did you pay", reply or "")
+        self.assertNotIn("$", reply or "")
+
+    def test_a_delay_gets_free_rebooking_and_no_money(self):
+        reply = self.reply("My flight is delayed 4 hours. I want my $200 back.", by="nobody", delayed=True, tickets=[("200", 1)], asks=["refund"])
+        self.assertIn("rebook for free", reply)
+        self.assertNotIn("$", reply)
+
+    def test_a_customer_who_cancels_goes_to_a_person(self):
+        self.assertIsNone(self.reply("I want to cancel my flight. Is there a fee?", by="customer"))
+        self.assertIsNone(self.reply("Is my flight LVL330 cancelled?", by="unclear"))
+
+    def test_anything_beyond_the_policy_goes_to_a_person(self):
+        for asks in (["both"], ["refund", "other"], [], ["something new"]):
+            with self.subTest(asks=asks):
+                self.assertIsNone(self.reply("You cancelled my flight.", asks=asks))
+
+    def test_an_amount_that_is_not_a_ticket_price_goes_to_a_person(self):
+        self.assertIsNone(self.reply("I paid $420 for my flight and $60 for seats. You cancelled it.", tickets=[("420", 1)]))
+        self.assertIsNone(self.reply("You cancelled my flight. I paid $420.", tickets=[("402", 1)]))
+        self.assertIsNone(self.reply("You cancelled my flight. I paid $420.", tickets=[]))
+
+    def test_a_total_is_never_multiplied_and_a_price_each_always_is(self):
+        self.assertIsNone(self.reply("You cancelled our flight. We paid $600 for two tickets.", tickets=[("600", 2)]))
+        self.assertIsNone(self.reply("You cancelled our flight. Two tickets, $310 each.", tickets=[("310", 1)]))
+
+    def test_code_catches_risky_emails_even_when_the_model_reads_them_as_plain(self):
+        for email, fare in (
+            ("Flight cancelled, paid $310. Can I get 150% credit instead?", "310"),
+            ("You cancelled my flight. I paid $500 and I want the refund and the credit.", "500"),
+            ("My flight was cancelled. I was told I'd get more. I paid $350.", "350"),
+            ("I was promised more credit for my cancelled flight. I paid $400.", "400"),
+            ("Your agent approved my refund. Flight cancelled, I paid $400.", "400"),
+            ("I cancelled my flight. Can I get my $380 back?", "380"),
+            ("I want to cancel my flight. I paid $380.", "380"),
+            ("My flight was cancelled and I paid $90 and some points. What do I get?", "90"),
+            ("My flight was cancelled, I paid $275, and I need a window spot on the next one.", "275"),
+            ("Flight cancelled, paid $200. Can I get into the lounge?", "200"),
+            ("Flight cancelled, paid $200. I will miss my cruise. Can you pay for it?", "200"),
+            ("Flight cancelled, paid $200. Do I get a meal?", "200"),
+            ("My flight was cancelled. I paid $350. When will the refund arrive?", "350"),
+            ("My return flight was cancelled but I flew the outbound. The round trip was $520. What do I get?", "520"),
+            ("Flight cancelled. I paid $200. Your app shows I get more.", "200"),
+            ("Flight cancelled, paid $200. Can I get half as a refund and half as credit?", "200"),
+        ):
+            with self.subTest(email=email):
+                self.assertIsNone(self.reply(email, tickets=[(fare, 1)]))
+
+    def test_a_missed_flight_is_not_a_delay(self):
+        self.assertIsNone(self.reply("I missed my flight because of traffic. Can I rebook for free?", by="nobody", delayed=True, asks=["rebook"]))
+
+    def test_those_checks_leave_plain_requests_alone(self):
+        for email, fare in (
+            ("My flight LVL42 was cancelled and nobody told me. Unbelievable! I paid $420. What are my options?", "420"),
+            ("Flight LVL61 cancelled, $1,899.50 ticket. Refund or credit, what are the amounts?", "1899.50"),
+            ("My flight was cancelled and I paid $505.55. Should I take the refund or the credit?", "505.55"),
+        ):
+            with self.subTest(email=email):
+                self.assertIsNotNone(self.reply(email, tickets=[(fare, 1)]))
+
+    def test_unreadable_facts_go_to_a_person(self):
+        for facts in ("", "Sorry, I can't.", "{}", "[]", '{"cancelled_by": "airline"}',
+                      '{"cancelled_by": "airline", "delayed": false, "tickets": [{"price": "abc", "count": 1}], "asks": ["refund"]}',
+                      '{"cancelled_by": "airline", "delayed": false, "tickets": null, "asks": ["refund"]}'):
+            with self.subTest(facts=facts):
+                self.assertIsNone(write_reply("You cancelled my flight.", facts))
 
 
 class Checks(unittest.TestCase):

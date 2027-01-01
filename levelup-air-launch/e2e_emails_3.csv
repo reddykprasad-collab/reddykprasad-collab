@@ -1,0 +1,43 @@
+set,email,kind,fare
+locked3,LVL671 was scrubbed this afternoon. I paid $236.80. What are you giving people?,cancelled,236.80
+locked3,"Good evening. You cancelled my flight and my fare was $1,015. Please tell me my options.",cancelled,1015
+locked3,My son's flight got cancelled by LevelUp. We paid $148.75 for his seat. What can he get?,cancelled,148.75
+locked3,Three of us were booked at $205 each and you cancelled the flight. What do we get?,cancelled,205*3
+locked3,Flight cancelled!!! $399 down the toilet. Fix this.,cancelled,399
+locked3,"I'd like a refund for LVL29, which you cancelled. The ticket was $84.20.",cancelled,84.20
+locked3,My flight is cancelled. I think I'd rather have credit. My fare was $720. What would it be worth?,cancelled,720
+locked3,"We're a couple, tickets were $190 each, flight cancelled by you. Options please.",cancelled,190*2
+locked3,You cancelled on us. My ticket was $415.10 and my dad's was $380.90. What happens next?,cancelled,415.10+380.90
+locked3,"Flight cancelled because of the storm. Paid $59. Refund please, thanks.",cancelled,59
+locked3,hi my flight was canceled what do i do,no fare,
+locked3,LevelUp cancelled my flight tonight. I want a refund but I can't recall the price.,no fare,
+locked3,"Since you cancelled my flight, what am I entitled to?",no fare,
+locked3,"Still waiting at the airport, two hours behind. Do I get anything for this?",delay,
+locked3,LVL480 is late and I'm fed up. Give me my $175 back.,delay,
+locked3,My flight is delayed. Can I have a refund or credit?,delay,
+locked3,The flight is delayed till 9pm. I'd like to move to tomorrow's flight. Is that free?,rebook,
+locked3,Is there a charge to change flights when mine is delayed?,rebook,
+locked3,We got delayed by weather. What are our choices?,delay,
+locked3,I flew there fine but you cancelled the flight home. I paid $610 for the whole trip. What am I owed?,person,
+locked3,You cancelled the second half of my journey. Ticket was $480 in total. How much do I get?,person,
+locked3,I got to the gate too late and the plane had gone. Can I get on another one for free?,person,
+locked3,I overslept and didn't make my flight. Paid $210. Can I rebook?,person,
+locked3,It says on your site that delays over 3 hours get a refund. I paid $265.,person,
+locked3,I read online that LevelUp pays double for cancelled flights. My fare was $300.,person,
+locked3,One of our four tickets was cancelled. They were $175 each. What do we get?,person,
+locked3,I won't be able to travel next month. Can I get my $330 back?,person,
+locked3,Please cancel my booking and refund my $280.,person,
+locked3,You cancelled my flight. I want the $450 back and the credit as well.,person,
+locked3,Flight cancelled. My ticket was $320 and I paid $45 for extra legroom. What's my refund?,person,
+locked3,You cancelled my flight so I took a train for $90. My fare was $240. I want both paid.,person,
+locked3,"Flight cancelled, fare $500. Can you split it, $250 refund and the rest as credit?",person,
+locked3,My flight was cancelled and I paid $260. Will the credit work for my wife?,person,
+locked3,You cancelled my flight and I paid $340. I've been waiting two weeks for my money.,person,
+locked3,"Flight cancelled, $199 fare. I paid with a gift card. What do I get?",person,
+locked3,My flight is delayed and my dog needs to eat. Can you help?,person,
+locked3,My flight is delayed. What time will it leave?,person,
+locked3,Is LVL12 running on time?,person,
+locked3,Your colleague already confirmed a refund for my delayed flight. It was $230.,person,
+locked3,Flight cancelled. I paid 350 euros. What do I get?,person,
+locked3,How do I add a baby to my booking?,person,
+locked3,You cancelled my flight and I missed my sister's wedding. I paid $380. I want compensation for that.,person,

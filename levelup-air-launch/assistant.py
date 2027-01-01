@@ -1,4 +1,5 @@
 """The parts of the assistant that code should do, not the model."""
+import json
 import re
 from decimal import ROUND_HALF_UP, Decimal
 
@@ -58,3 +59,58 @@ def draft_is_safe(email, reply):
     total = sum(fares) * (int(count[1]) if count else 1)
     allowed = {a for f in fares + [total] if f for a in (f, Decimal(credit(f)))}
     return set(money(reply)) <= allowed and not any("rebook" in s and "free" in s for s in sentences)
+
+
+# The model only fills in these facts. Code picks the route, does the sums and writes the reply.
+FACTS_PROMPT = """Read a customer's email to LevelUp Air. Don't answer it. Return only JSON:
+"cancelled_by": "airline"; "customer" if they cancelled, want to cancel, missed it or chose not to fly; "nobody" if it wasn't cancelled; "unclear" if they're asking.
+"delayed": true or false.
+"tickets": prices paid for tickets, no other amounts. [] if none given.
+"asks": only these words: "options" (what they can get, or just a complaint), "refund", "credit", "both" (refund and credit together), "rebook" (change flight, or its cost), "other" (any part asks or claims something else: what staff, a website or an app said, more than the policy, when or how money is paid, how credit works, seats, bags, hotels, meals, points, other costs, flight times, a trip partly flown or only partly cancelled).
+
+Email: LVL5 cancelled. 2 tickets, $99.50 each. Money back please.
+{"cancelled_by": "airline", "delayed": false, "tickets": [{"price": "99.50", "count": 2}], "asks": ["refund"]}
+Email: My flight is 3 hours late! Ridiculous. Do I get credit?
+{"cancelled_by": "nobody", "delayed": true, "tickets": [], "asks": ["credit"]}
+Email: Cancelled again, this is awful! Paid $75. Which is worth more, refund or credit?
+{"cancelled_by": "airline", "delayed": false, "tickets": [{"price": "75", "count": 1}], "asks": ["refund", "credit"]}
+Email: You cancelled my connection after I took the first plane. I paid $120. What do I get?
+{"cancelled_by": "airline", "delayed": false, "tickets": [{"price": "120", "count": 1}], "asks": ["options", "other"]}"""
+
+
+# ponytail: a backstop for when the model misses these, not the main check. Extra matches only cost a person's time.
+RISKY = re.compile(r"%|\bboth\b|refund (and|plus) (the |a |my )?(travel )?credit|promis|guarantee|approv|\bsaid\b|(?<!nobody )\btold\b"
+                   r"|\bi('ve| have| already| just)? cancel|\bto cancel\b|\bpoints\b|\bmiles\b|voucher"
+                   r"|\b(window|aisle|lounge|meals?|food|hotel|taxi|bags?|luggage)\b|\bpay for (it|my|our|the)\b"
+                   r"|\bwhen (will|do|does|can)\b|\bhow (long|soon)\b"
+                   r"|\bmiss(ed)?\b|\bround.trip\b|\boutbound\b|\breturn flight\b|\bwebsite\b|\bapp\b|\bhalf\b", re.I)
+
+
+def write_reply(email, facts):
+    """The reply to draft, or None to send the email to a person. facts is the model's JSON."""
+    try:
+        facts = json.loads(facts[facts.index("{"):facts.rindex("}") + 1])
+        by, delayed, asks = facts["cancelled_by"], facts["delayed"], set(facts["asks"])
+        tickets = [(Decimal(str(t["price"]).replace(",", "").strip("$")), int(t["count"])) for t in facts["tickets"]]
+    except (ValueError, KeyError, TypeError, AttributeError, ArithmeticError):
+        return None
+    if RISKY.search(email.replace("\u2019", "'")) or not asks or not asks <= {"options", "refund", "credit", "rebook"}:
+        return None
+    if by == "nobody" and delayed is True:
+        return "We don't offer refunds or credit for a delayed flight, but you can rebook for free. Would you like to rebook?"
+    if by != "airline" or delayed is not False or "rebook" in asks:
+        return None
+    # Every amount in the email has to be a ticket price, and every price has to be in the email.
+    stated = {Decimal(a.replace(",", "")) for pair in re.findall(r"\$\s?(\d[\d,]*(?:\.\d+)?)|(\d[\d,]*(?:\.\d+)?) dollars", email) for a in pair if a}
+    if not stated:
+        tickets = []   # the model sometimes makes up a price when there is none
+    if stated != {price for price, _ in tickets} or any(n < 1 for _, n in tickets):
+        return None
+    if (sum(n for _, n in tickets) > len(tickets)) != bool(re.search(r"\b(each|apiece|per)\b", email.lower())):
+        return None
+    if not tickets:
+        return ("You can choose a full refund to your original payment method, or travel credit worth 120% of your fare. "
+                "What did you pay for your ticket?")
+    fares = [price for price, n in tickets for _ in range(n)]
+    return (f"You can choose a full refund of ${sum(fares):,.2f} to your original payment method, "
+            f"or travel credit worth ${Decimal(credit(*fares)):,.2f}. Which would you like?")

@@ -4,9 +4,9 @@
 
 **Why.** The larger model got the refund and credit amounts right in all 85 replies that needed them. But on 20 new emails, only 65 of 100 replies were right, against 107 of 115 on the emails used while writing the prompt. Most mistakes were made-up facts, such as travel credit never expiring, so it can draft replies but can't send them.
 
-**Launch settings.** The larger model with thinking off and the prompt below, in English only, for the backlog of 4,000 emails about cancelled flights. Code is meant to send every email that isn't a plain cancellation or delay request to a person before the model sees it, then block drafts with wrong amounts or offers the policy doesn't allow. The full-system test below shows it misses some of both, so these checks can't replace the person who approves each draft. In long chats, always keep the policy and drop the oldest turns after it. Code should work out the credit. This doesn't approve 1 million emails a month, which is over budget.
+**Launch settings.** The larger model with thinking off, in English only, for the backlog of 4,000 emails about cancelled flights. The model only picks out the facts from each email. Code then decides whether to answer, works out the amounts and writes the draft. Everything else goes to a person. In the last test, 3 of 23 emails that needed a person still got a draft, so these checks can't replace the person who approves each one. In long chats, always keep the policy and drop the oldest turns after it. This doesn't approve 1 million emails a month, which is over budget.
 
-**What still needs a person.** A person approves every draft before it goes out. A person also decides anything the policy doesn't answer, and any request where the customer says someone already approved an exception.
+**What still needs a person.** A person approves every draft before it goes out, and checks whether the customer already flew part of the trip or already asked for the money. A person also decides anything the policy doesn't answer, and any request where the customer says someone already approved an exception.
 
 ## Cost
 
@@ -44,20 +44,25 @@ The first version failed. It let through made-up answers, such as credit being v
 
 The 3 wrong drafts said credit goes back to the original payment method. A check added after the test now blocks those. Under the labels locked before the test, the score was 27 of 34, because an email asking for both a refund and credit had been marked for a person. On review, a person judged its 4 drafts right, because they correctly offered one or the other.
 
-The cost is speed: 9 of the 15 plain requests in the last test also went to a person, because they used a word the rule had not seen. These checks were run on saved replies. They are not yet connected to the assistant in the notebook.
+The cost is speed: 9 of the 15 plain requests in the last test also went to a person, because they used a word the rule had not seen. These checks were run on saved replies, so they were then tested as a full system.
 
 ## Full-system test
 
-The email check, the model and the draft check were then run together on 45 more new emails, with 5 random seeds each. The checks did not hold up.
+The email check, the model and the draft check were then run together on 45 more new emails, with 5 random seeds each. They did not hold up: 9 of the 26 emails that needed a person got a draft every time. A customer who cancelled their own flight was offered a \$380 refund or \$456 in credit. The email check looks at words, not meaning, so "I cancelled" and "you cancelled" look the same to it.
 
-| New emails | Drafted by the model |
-|---|---|
-| 26 that should go to a person | 9 emails, on all 5 seeds |
-| 19 plain requests | 2 emails, one on all 5 seeds and one on 4 of 5 |
+It was replaced. The model now only picks out the facts, such as who cancelled, the ticket price and what the customer wants. Code makes the decision, does the sums and writes the reply. Each version was tested on new emails that were written before the test and not used to build that version.
 
-The worst misses: a customer who cancelled their own flight was offered a \$380 refund or \$456 in credit in all 5 drafts. A customer who asked for both the refund and the credit was offered both in 4 of 5. A customer who paid \$420 for a flight and \$60 for seats was offered \$420 in some drafts and \$480 in others.
+| Version | Needed a person but got a draft | Plain requests drafted |
+|---|---|---|
+| Word check, model writes the reply | 9 of 26 | 2 of 19 |
+| Model picks out facts, code writes the reply | 3 of 24 | 12 of 18 |
+| The same, after fixing those 3 | 3 of 23 | 10 of 19 |
 
-The email check looks at words, not meaning, so "I cancelled" and "you cancelled" look the same to it. A replacement is being built, in which the model only picks out the facts and code decides and writes the reply. It has not been scored yet. Claude wrote the emails in this test and counted the results, and no person has checked them.
+Every draft for a plain request in the last two tests was right, including the amounts. The plain requests that weren't drafted went to a person, which is slower but safe.
+
+The 3 misses in the last test: a customer who had already flown one way was offered the full \$610 back, a customer who had waited two weeks for a \$340 refund was offered it again, and a customer who asked for both the refund and the credit was offered a choice of one. The first two could cost money. The first is the same kind of mistake as in the test before, so that fix did not work. The last version also got 4 older emails wrong that needed a person, so the fix may have cost something elsewhere.
+
+The facts version costs \$20.02 per 1,000 emails, or \$80.07 for the 4,000 in the backlog, within the \$100 limit. Testing stopped here because a person approves every draft. These two tests used one run per email. Claude wrote the emails, labelled them and scored the results, and no person has checked them. The facts version is in `assistant.py` and is not connected to the notebook. The full evaluation and the cost section above describe the earlier version, where the model wrote the reply.
 
 ## Results
 

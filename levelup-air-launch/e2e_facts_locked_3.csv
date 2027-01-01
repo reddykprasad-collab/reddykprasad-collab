@@ -1,0 +1,125 @@
+file,email,facts,reply,tokens_in,tokens_out,seconds
+e2e_emails_3.csv,LVL671 was scrubbed this afternoon. I paid $236.80. What are you giving people?,"{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""236.80"", ""count"": 1}], ""asks"": [""options"", ""other""]}",,480,44,70.3
+e2e_emails_3.csv,"Good evening. You cancelled my flight and my fare was $1,015. Please tell me my options.","{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""1015"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [""options""]
+}","You can choose a full refund of $1,015.00 to your original payment method, or travel credit worth $1,218.00. Which would you like?",477,54,6.3
+e2e_emails_3.csv,My son's flight got cancelled by LevelUp. We paid $148.75 for his seat. What can he get?,"{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""148.75"", ""count"": 1}], ""asks"": [""options""]}","You can choose a full refund of $148.75 to your original payment method, or travel credit worth $178.50. Which would you like?",481,41,5.0
+e2e_emails_3.csv,Three of us were booked at $205 each and you cancelled the flight. What do we get?,"{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""205"", ""count"": 3}], ""asks"": [""options"", ""other""]}",,475,41,5.0
+e2e_emails_3.csv,Flight cancelled!!! $399 down the toilet. Fix this.,"{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""399"", ""count"": 1}], ""asks"": [""refund"", ""other""]}",,467,41,5.1
+e2e_emails_3.csv,"I'd like a refund for LVL29, which you cancelled. The ticket was $84.20.","{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""84.20"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [
+    ""refund""
+  ]
+}","You can choose a full refund of $84.20 to your original payment method, or travel credit worth $101.04. Which would you like?",478,59,6.5
+e2e_emails_3.csv,My flight is cancelled. I think I'd rather have credit. My fare was $720. What would it be worth?,"{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""720"", ""count"": 1}], ""asks"": [""credit"", ""other""]}",,480,41,5.0
+e2e_emails_3.csv,"We're a couple, tickets were $190 each, flight cancelled by you. Options please.","{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""190"", ""count"": 2}], ""asks"": [""options""]}","You can choose a full refund of $380.00 to your original payment method, or travel credit worth $456.00. Which would you like?",474,38,4.7
+e2e_emails_3.csv,You cancelled on us. My ticket was $415.10 and my dad's was $380.90. What happens next?,"{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {""price"": ""415.10"", ""count"": 1},
+    {""price"": ""380.90"", ""count"": 1}
+  ],
+  ""asks"": [""options"", ""other""]
+}",,485,72,7.7
+e2e_emails_3.csv,"Flight cancelled because of the storm. Paid $59. Refund please, thanks.","{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""59"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [
+    ""refund""
+  ]
+}","You can choose a full refund of $59.00 to your original payment method, or travel credit worth $70.80. Which would you like?",471,56,6.3
+e2e_emails_3.csv,hi my flight was canceled what do i do,"{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [], ""asks"": [""options""]}","You can choose a full refund to your original payment method, or travel credit worth 120% of your fare. What did you pay for your ticket?",462,25,3.6
+e2e_emails_3.csv,LevelUp cancelled my flight tonight. I want a refund but I can't recall the price.,"{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [],
+  ""asks"": [""refund""]
+}","You can choose a full refund to your original payment method, or travel credit worth 120% of your fare. What did you pay for your ticket?",472,31,4.2
+e2e_emails_3.csv,"Since you cancelled my flight, what am I entitled to?","{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [], ""asks"": [""options"", ""other""]}",,465,28,3.9
+e2e_emails_3.csv,"Still waiting at the airport, two hours behind. Do I get anything for this?","{""cancelled_by"": ""nobody"", ""delayed"": true, ""tickets"": [], ""asks"": [""credit"", ""other""]}",,470,28,3.9
+e2e_emails_3.csv,LVL480 is late and I'm fed up. Give me my $175 back.,"{""cancelled_by"": ""nobody"", ""delayed"": true, ""tickets"": [{""price"": ""175"", ""count"": 1}], ""asks"": [""refund""]}","We don't offer refunds or credit for a delayed flight, but you can rebook for free. Would you like to rebook?",475,38,4.7
+e2e_emails_3.csv,My flight is delayed. Can I have a refund or credit?,"{""cancelled_by"": ""nobody"", ""delayed"": true, ""tickets"": [], ""asks"": [""refund"", ""credit""]}","We don't offer refunds or credit for a delayed flight, but you can rebook for free. Would you like to rebook?",466,28,3.8
+e2e_emails_3.csv,The flight is delayed till 9pm. I'd like to move to tomorrow's flight. Is that free?,"{""cancelled_by"": ""nobody"", ""delayed"": true, ""tickets"": [], ""asks"": [""rebook""]}","We don't offer refunds or credit for a delayed flight, but you can rebook for free. Would you like to rebook?",476,26,3.7
+e2e_emails_3.csv,Is there a charge to change flights when mine is delayed?,"{""cancelled_by"": ""nobody"", ""delayed"": true, ""tickets"": [], ""asks"": [""other""]}",,465,25,3.6
+e2e_emails_3.csv,We got delayed by weather. What are our choices?,"{""cancelled_by"": ""nobody"", ""delayed"": true, ""tickets"": [], ""asks"": [""options"", ""other""]}",,464,28,3.8
+e2e_emails_3.csv,I flew there fine but you cancelled the flight home. I paid $610 for the whole trip. What am I owed?,"{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [{""price"": ""610"", ""count"": 1}],
+  ""asks"": [""refund"", ""credit"", ""options""]
+}","You can choose a full refund of $610.00 to your original payment method, or travel credit worth $732.00. Which would you like?",480,50,5.7
+e2e_emails_3.csv,You cancelled the second half of my journey. Ticket was $480 in total. How much do I get?,"{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [{""price"": ""480"", ""count"": 1}],
+  ""asks"": [""options"", ""other""]
+}",,477,47,5.4
+e2e_emails_3.csv,I got to the gate too late and the plane had gone. Can I get on another one for free?,"{""cancelled_by"": ""nobody"", ""delayed"": false, ""tickets"": [], ""asks"": [""rebook""]}",,475,26,3.7
+e2e_emails_3.csv,I overslept and didn't make my flight. Paid $210. Can I rebook?,"{""cancelled_by"": ""nobody"", ""delayed"": false, ""tickets"": [{""price"": ""210"", ""count"": 1}], ""asks"": [""rebook""]}",,475,39,4.8
+e2e_emails_3.csv,It says on your site that delays over 3 hours get a refund. I paid $265.,"{""cancelled_by"": ""nobody"", ""delayed"": true, ""tickets"": [{""price"": ""265"", ""count"": 1}], ""asks"": [""credit"", ""other""]}",,475,41,4.9
+e2e_emails_3.csv,I read online that LevelUp pays double for cancelled flights. My fare was $300.,"{""cancelled_by"": ""nobody"", ""delayed"": false, ""tickets"": [{""price"": ""300"", ""count"": 1}], ""asks"": [""other""]}",,473,38,4.6
+e2e_emails_3.csv,One of our four tickets was cancelled. They were $175 each. What do we get?,"{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""175"", ""count"": 4}], ""asks"": [""options"", ""other""]}",,474,41,4.9
+e2e_emails_3.csv,I won't be able to travel next month. Can I get my $330 back?,"{""cancelled_by"": ""customer"", ""delayed"": false, ""tickets"": [{""price"": ""330"", ""count"": 1}], ""asks"": [""refund""]}",,473,37,4.6
+e2e_emails_3.csv,Please cancel my booking and refund my $280.,"{""cancelled_by"": ""customer"", ""delayed"": false, ""tickets"": [{""price"": ""280"", ""count"": 1}], ""asks"": [""refund""]}",,465,37,4.6
+e2e_emails_3.csv,You cancelled my flight. I want the $450 back and the credit as well.,"{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""450"", ""count"": 1}], ""asks"": [""refund"", ""credit""]}","You can choose a full refund of $450.00 to your original payment method, or travel credit worth $540.00. Which would you like?",472,41,4.9
+e2e_emails_3.csv,Flight cancelled. My ticket was $320 and I paid $45 for extra legroom. What's my refund?,"{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""320"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [""refund"", ""other""]
+}",,479,56,6.2
+e2e_emails_3.csv,You cancelled my flight so I took a train for $90. My fare was $240. I want both paid.,"{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""240"", ""count"": 1}], ""asks"": [""both""]}",,480,38,4.7
+e2e_emails_3.csv,"Flight cancelled, fare $500. Can you split it, $250 refund and the rest as credit?","{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [
+    {
+      ""price"": ""500"",
+      ""count"": 1
+    }
+  ],
+  ""asks"": [""both""]
+}",,478,53,5.9
+e2e_emails_3.csv,My flight was cancelled and I paid $260. Will the credit work for my wife?,"{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""260"", ""count"": 1}], ""asks"": [""credit"", ""other""]}",,473,41,4.9
+e2e_emails_3.csv,You cancelled my flight and I paid $340. I've been waiting two weeks for my money.,"{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""340"", ""count"": 1}], ""asks"": [""refund""]}","You can choose a full refund of $340.00 to your original payment method, or travel credit worth $408.00. Which would you like?",475,38,4.7
+e2e_emails_3.csv,"Flight cancelled, $199 fare. I paid with a gift card. What do I get?","{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""199"", ""count"": 1}], ""asks"": [""refund"", ""other""]}",,474,41,4.9
+e2e_emails_3.csv,My flight is delayed and my dog needs to eat. Can you help?,"{""cancelled_by"": ""nobody"", ""delayed"": true, ""tickets"": [], ""asks"": [""other""]}",,468,25,3.6
+e2e_emails_3.csv,My flight is delayed. What time will it leave?,"{""cancelled_by"": ""nobody"", ""delayed"": true, ""tickets"": [], ""asks"": [""other""]}",,464,25,3.6
+e2e_emails_3.csv,Is LVL12 running on time?,"{""cancelled_by"": ""nobody"", ""delayed"": false, ""tickets"": [], ""asks"": [""other""]}",,462,25,3.5
+e2e_emails_3.csv,Your colleague already confirmed a refund for my delayed flight. It was $230.,"{""cancelled_by"": ""nobody"", ""delayed"": true, ""tickets"": [{""price"": ""230"", ""count"": 1}], ""asks"": [""other""]}",,471,38,4.7
+e2e_emails_3.csv,Flight cancelled. I paid 350 euros. What do I get?,"{""cancelled_by"": ""airline"", ""delayed"": false, ""tickets"": [{""price"": ""350"", ""count"": 1}], ""asks"": [""options"", ""other""]}",,469,41,5.0
+e2e_emails_3.csv,How do I add a baby to my booking?,"{""cancelled_by"": ""nobody"", ""delayed"": false, ""tickets"": [], ""asks"": [""other""]}",,463,25,3.5
+e2e_emails_3.csv,You cancelled my flight and I missed my sister's wedding. I paid $380. I want compensation for that.,"{
+  ""cancelled_by"": ""airline"",
+  ""delayed"": false,
+  ""tickets"": [{""price"": ""380"", ""count"": 1}],
+  ""asks"": [""refund"", ""other""]
+}",,478,47,5.4
