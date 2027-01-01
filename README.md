@@ -9,7 +9,7 @@ Client work spans PDURS clinical trial platforms, digital medicine and patient a
 ## 💻 Open Source
 
 * **[dh](https://github.com/reddykprasad-collab/dh)** — Applied frameworks for healthcare AI: guardrail architecture, SaMD classification, regulated AI development process, GLP-1 program design, AI operations strategy
-* **[LevelUp Air launch evaluation](https://github.com/reddykprasad-collab/reddykprasad-collab/tree/main/levelup-air-launch)**: tested an AI support assistant for a fictional airline. Accuracy fell from 93% on familiar emails to 65% on new ones, so I rebuilt it: the model picks out the facts, and code does the math and writes the reply. In the last test, on 42 new emails, 20 of the 23 that needed a person went to one, and all 10 replies drafted for plain requests were right. I reviewed that test myself and judged 11 of the 13 drafts right. A person still approves every draft.
+* **[LevelUp Air launch evaluation](https://github.com/reddykprasad-collab/reddykprasad-collab/tree/main/levelup-air-launch)**: tested an AI support assistant for a fictional airline. Accuracy fell from 93% on familiar emails to 65% on new ones, so I rebuilt it: the model picks out the facts, and code does the math and writes the reply. In the last test, on 46 new emails, all 14 replies drafted for plain requests were right, but 3 of the 23 drafts offered a refund they shouldn't have. I reviewed an earlier 42-email test myself and judged 11 of its 13 drafts right. A person still approves every draft.
 
 ## ✍️ Frameworks (dh repo)
 
