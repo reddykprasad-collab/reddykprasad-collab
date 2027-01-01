@@ -60,9 +60,9 @@ It was replaced. The model now only picks out the facts, such as who cancelled, 
 
 Every draft for a plain request in the last two tests was right, including the amounts. The plain requests that weren't drafted went to a person, which is slower but safe.
 
-The 3 misses in the last test: a customer who had already flown one way was offered the full \$610 back, a customer who had waited two weeks for a \$340 refund was offered it again, and a customer who asked for both the refund and the credit was offered a choice of one. The first two could cost money. The first is the same kind of mistake as in the test before, so that fix did not work. The last version also got 4 older emails wrong that needed a person, so the fix may have cost something elsewhere.
+The 3 misses in the last test: a customer who had already flown one way was offered the full \$610 back, a customer who had waited two weeks for a \$340 refund was offered it again, and a customer who asked for both the refund and the credit was offered a choice of one. The first two could cost money. The first is the same kind of mistake as in the test before, so that fix did not work. The last version also drafted replies to 5 older emails that needed a person, though one of those drafts correctly refused the request. The fix may have cost something elsewhere.
 
-The facts version costs \$20.02 per 1,000 emails, or \$80.07 for the 4,000 in the backlog, within the \$100 limit. Testing stopped here because a person approves every draft. These two tests used one run per email. Claude wrote the emails, labelled them and scored the results, and no person has checked them. The facts version is in `assistant.py` and is not connected to the notebook. The full evaluation and the cost section above describe the earlier version, where the model wrote the reply.
+The facts version costs \$20.02 per 1,000 emails, or \$80.07 for the 4,000 in the backlog, within the \$100 limit. Testing stopped here because a person approves every draft. These two tests used one run per email. Claude wrote the emails, labelled them and scored the results, and no person has checked them. The facts version is in `assistant.py`, and the notebook runs the same code under "The launch version". The full evaluation and the cost section above describe the earlier version, where the model wrote the reply.
 
 ## Results
 
