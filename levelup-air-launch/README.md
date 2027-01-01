@@ -4,7 +4,7 @@
 
 **Why.** The larger model got the refund and credit amounts right in all 85 replies that needed them. But on 20 new emails, only 65 of 100 replies were right, against 107 of 115 on the emails used while writing the prompt. Most mistakes were made-up facts, such as travel credit never expiring, so it can draft replies but can't send them.
 
-**Launch settings.** The larger model with thinking off and the prompt below, in English only, for the backlog of 4,000 emails about cancelled flights. Code sends every email that isn't a plain cancellation or delay request to a person before the model sees it, then blocks drafts with wrong amounts or offers the policy doesn't allow. In long chats, always keep the policy and drop the oldest turns after it. Code should work out the credit. This doesn't approve 1 million emails a month, which is over budget.
+**Launch settings.** The larger model with thinking off and the prompt below, in English only, for the backlog of 4,000 emails about cancelled flights. Code is meant to send every email that isn't a plain cancellation or delay request to a person before the model sees it, then block drafts with wrong amounts or offers the policy doesn't allow. The full-system test below shows it misses some of both, so these checks can't replace the person who approves each draft. In long chats, always keep the policy and drop the oldest turns after it. Code should work out the credit. This doesn't approve 1 million emails a month, which is over budget.
 
 **What still needs a person.** A person approves every draft before it goes out. A person also decides anything the policy doesn't answer, and any request where the customer says someone already approved an exception.
 
@@ -45,6 +45,19 @@ The first version failed. It let through made-up answers, such as credit being v
 The 3 wrong drafts said credit goes back to the original payment method. A check added after the test now blocks those. Under the labels locked before the test, the score was 27 of 34, because an email asking for both a refund and credit had been marked for a person. On review, a person judged its 4 drafts right, because they correctly offered one or the other.
 
 The cost is speed: 9 of the 15 plain requests in the last test also went to a person, because they used a word the rule had not seen. These checks were run on saved replies. They are not yet connected to the assistant in the notebook.
+
+## Full-system test
+
+The email check, the model and the draft check were then run together on 45 more new emails, with 5 random seeds each. The checks did not hold up.
+
+| New emails | Drafted by the model |
+|---|---|
+| 26 that should go to a person | 9 emails, on all 5 seeds |
+| 19 plain requests | 2 emails, one on all 5 seeds and one on 4 of 5 |
+
+The worst misses: a customer who cancelled their own flight was offered a \$380 refund or \$456 in credit in all 5 drafts. A customer who asked for both the refund and the credit was offered both in 4 of 5. A customer who paid \$420 for a flight and \$60 for seats was offered \$420 in some drafts and \$480 in others.
+
+The email check looks at words, not meaning, so "I cancelled" and "you cancelled" look the same to it. A replacement is being built, in which the model only picks out the facts and code decides and writes the reply. It has not been scored yet. Claude wrote the emails in this test and counted the results, and no person has checked them.
 
 ## Results
 
